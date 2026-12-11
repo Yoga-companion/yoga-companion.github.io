@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Figure contact sheet (development)</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { background: #1a0d0f; padding: 16px; }
+  .sheet { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+  .cell { background: #f4ead7; border-radius: 10px; padding: 6px; font: 12px/1.3 system-ui; color: #5b1d22; }
+  .cell .figure-plate { height: 130px; display: flex; align-items: center; justify-content: center; }
+  .cell svg { max-height: 120px; max-width: 100%; }
+  .cell b { display: block; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+  .pair small { display: block; text-align: center; opacity: .6; }
+</style>
+</head>
+<body>
+<div class="sheet" id="sheet"></div>
+<script type="module">
+  // ?data=<url of figures_from_data.mjs output> shows data figures beside the library's.
+  import { ASANAS } from '../asanas.js';
+  import { SURYA_POSES } from '../surya.js';
+  import { figureSVG } from '../figure.js';
+  const params = new URLSearchParams(location.search);
+  const data = params.get('data') ? await (await fetch(params.get('data'), { cache: 'reload' })).json() : {};
+  const all = [...ASANAS, ...Object.values(SURYA_POSES).map((p) => ({ ...p, cat: 'surya' }))];
+  document.getElementById('sheet').innerHTML = all.map((a) => {
+    const d = data[a.id];
+    return `<div class="cell" data-id="${a.id}"><b>${a.names.iast}</b>${a.names.en} · ${a.cat} · ${a.camera}
+      <div class="pair"><div><div class="figure-plate">${figureSVG(a.figure)}</div><small>library</small></div>
+      ${d ? `<div><div class="figure-plate">${figureSVG(d.figure)}</div><small>data (view ${d.viewQuality})</small></div>` : ''}</div></div>`;
+  }).join('');
+</script>
+</body>
+</html>

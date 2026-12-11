@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1a0a10" />
+  <title>Yoga Companion — Learn and practise yoga āsanas</title>
+  <meta name="description" content="Yoga Companion — learn sixty-eight yoga āsanas and Sūrya Namaskāra, and practise them with a live camera that checks your form. Runs entirely in your browser." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- Two families, both covering Devanāgarī, English and all IAST letters. -->
+  <link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Sanskrit:ital@0;1&family=Mukta:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-view="learn">
+
+  <!-- ======================= Nav ======================= -->
+  <nav class="nav">
+    <a href="#" class="brand" data-go="learn">
+      <span class="brand-mark">योग</span>
+      <span class="brand-text">Yoga<span class="brand-accent">Companion</span></span>
+      <span class="beta">prototype</span>
+    </a>
+    <div class="nav-tabs">
+      <button class="nav-tab" data-go="learn">Learn</button>
+      <button class="nav-tab" data-go="practice">Practice ›</button>
+    </div>
+  </nav>
+
+  <!-- ===================== LEARN VIEW ===================== -->
+  <main id="learn-view" class="view">
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-eyebrow">स्थिरसुखमासनम् · Yoga Sūtra 2.46</div>
+        <h1 class="hero-title">
+          Steady and at ease —<br/>
+          <em>the shape of an āsana.</em>
+        </h1>
+        <p class="hero-sub">
+          Sixty-eight <strong>āsanas</strong> and <strong>Sūrya Namaskāra</strong>,
+          with a live camera that recognises your pose, watches your form and
+          tells you what to adjust.
+        </p>
+        <div class="hero-cta">
+          <button class="btn btn-primary" data-go="practice">Open the camera ›</button>
+          <a href="#about" class="btn btn-ghost btn-text-only">Learn first</a>
+        </div>
+      </div>
+      <div class="hero-decor" aria-hidden="true">
+        <div class="hero-plates" id="hero-plates"></div>
+      </div>
+    </section>
+
+    <section id="about" class="essay">
+      <article>
+        <h2>What is an āsana?</h2>
+        <p>
+          In Patañjali's <em>Yoga Sūtras</em>, āsana is the third of the eight
+          limbs of yoga, and the sūtra that defines it is just three words:
+          <em>sthira-sukham āsanam</em> — a posture should be steady and at ease.
+          Originally that meant a seat for meditation.
+        </p>
+        <p>
+          The medieval haṭha texts widened it: the <em>Haṭha Yoga Pradīpikā</em>
+          (15th century) describes fifteen āsanas, the <em>Gheraṇḍa Saṃhitā</em>
+          thirty-two. Many standing poses practised today — the warriors, the
+          triangle — took their modern form in the twentieth century, through
+          T. Krishnamacharya and his students B.K.S. Iyengar and K. Pattabhi Jois.
+        </p>
+      </article>
+      <article>
+        <h2>How the camera helps</h2>
+        <p>
+          The camera finds thirty-three points on your body. A small model
+          trained on thousands of clips of real people practising tells which
+          pose you are in; the angles that define the pose — how straight the
+          knees are, how far the hips fold, how upright the torso stands — give
+          you the <strong>one correction that matters most</strong>, and it
+          counts your hold once you are in. Nothing is uploaded; it all runs in
+          your browser.
+        </p>
+        <p class="essay-aside">
+          This is a practice aid, not a teacher. Move within your comfort and
+          stop if anything hurts. If you are pregnant, injured or have a health
+          condition, ask a qualified teacher or your doctor which poses suit you.
+        </p>
+      </article>
+    </section>
+
+    <section id="surya" class="surya-learn">
+      <header class="cat-header">
+        <h2 class="cat-title">Sūrya Namaskāra</h2>
+        <span class="cat-count">12</span>
+        <p class="cat-subtitle">
+          The salutation to the sun: twelve positions flowing on the breath, each
+          paired with one of the twelve names of Sūrya. Two halves make a round —
+          the first stepping the right leg back, the second the left. The camera
+          follows you through the sequence, counts your rounds, and tells you
+          which positions to work on. Practise side-on to the camera.
+        </p>
+      </header>
+      <ol class="surya-learn-strip" id="surya-learn-strip"></ol>
+      <div class="surya-learn-cta">
+        <button type="button" class="btn btn-primary" data-practise="surya">Practise Sūrya Namaskāra ›</button>
+      </div>
+    </section>
+
+    <section class="catalog-tools" aria-label="Find a pose">
+      <div class="chips" id="cat-chips" role="tablist"></div>
+      <input type="search" id="pose-search" class="pose-search" placeholder="Search by name — Sanskrit or English" aria-label="Search poses" />
+    </section>
+    <section id="asana-sections" class="catalog"></section>
+    <p class="catalog-empty" id="catalog-empty" hidden>No pose matches that search.</p>
+
+    <section class="closing">
+      <h3>Ready to try?</h3>
+      <p>Clear a little space, stand back from the camera, and choose a pose.</p>
+      <button class="btn btn-primary btn-lg" data-go="practice">Open the camera ›</button>
+      <p class="closing-foot">Press <kbd>D</kbd> in Practice to see the live joint angles.</p>
+      <p class="closing-foot credit">Pose model trained on the
+        <a href="https://github.com/sykim52/3DYoga90" target="_blank" rel="noopener">3DYoga90</a>
+        dataset (CC&nbsp;BY-NC&nbsp;4.0) · body tracking by MediaPipe · for non-commercial use.</p>
+    </section>
+  </main>
+
+  <!-- ===================== PRACTICE VIEW ===================== -->
+  <main id="practice-view" class="view">
+    <div class="stage">
+      <video id="webcam" autoplay playsinline muted></video>
+      <canvas id="overlay"></canvas>
+      <div class="vignette" aria-hidden="true"></div>
+
+      <div class="stage-top">
+        <button class="back-btn" data-go="learn">‹ Learn</button>
+        <label class="picker">
+          <span class="picker-label">Pose</span>
+          <select id="picker" aria-label="Choose a pose to practise"></select>
+        </label>
+        <button id="hq-toggle" class="hq-toggle" type="button" aria-pressed="false" title="Track with MediaPipe's larger model: better on the floor, upside down and in dim rooms; slower, and a one-time 30 MB download.">High accuracy <span>off</span></button>
+        <button id="demo-badge" class="demo-badge" type="button" hidden>Demo body, not your camera · <strong>Use my camera ›</strong></button>
+      </div>
+
+      <section class="status-panel" aria-live="polite">
+        <div class="status-row">
+          <div class="status-dot" id="status-dot"></div>
+          <div id="status-name">Initialising…</div>
+        </div>
+        <div id="status-meta" class="status-meta"></div>
+        <div class="conf-bar"><div id="conf-fill"></div></div>
+        <div id="cue" class="cue"></div>
+        <div id="hint" class="hint"></div>
+      </section>
+
+      <aside id="card" class="card" aria-live="polite"></aside>
+
+      <pre id="debug" class="debug" aria-hidden="true"></pre>
+
+      <div id="loader" class="loader visible">
+        <div class="loader-pulse"></div>
+        <span class="loader-msg">Initialising…</span>
+      </div>
+    </div>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

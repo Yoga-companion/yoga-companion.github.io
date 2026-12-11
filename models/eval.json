@@ -1,0 +1,589 @@
+{
+ "stress": {
+  "camera tilted 15\u201325\u00b0": {
+   "frameTop1": 0.822035055770544,
+   "clipTop1": 0.872
+  },
+  "heavy tracking jitter (3 cm)": {
+   "frameTop1": 0.7932733894832689,
+   "clipTop1": 0.8723636363636363
+  },
+  "one limb badly mis-tracked": {
+   "frameTop1": 0.8015023901661734,
+   "clipTop1": 0.8723636363636363
+  }
+ },
+ "protocol": "5-fold CV grouped by source channel (unseen teachers/rooms); augmented copies train-only",
+ "frames": 87860,
+ "clips": 5500,
+ "classes": 90,
+ "frameTop1": 0.8299795128613704,
+ "frameTop3": 0.9401092647393581,
+ "clipTop1": 0.8750909090909091,
+ "clipTop3": 0.9661818181818181,
+ "clipMacroTop1": 0.8635609238491396,
+ "perClass": {
+  "mountain": {
+   "acc": 0.9386503067484663,
+   "clips": 163
+  },
+  "goddess": {
+   "acc": 0.9534883720930233,
+   "clips": 43
+  },
+  "eagle": {
+   "acc": 0.8888888888888888,
+   "clips": 45
+  },
+  "tree": {
+   "acc": 0.9516129032258065,
+   "clips": 62
+  },
+  "chair": {
+   "acc": 0.9,
+   "clips": 140
+  },
+  "standing-forward-bend": {
+   "acc": 0.7743362831858407,
+   "clips": 226
+  },
+  "half-way-lift": {
+   "acc": 0.8584905660377359,
+   "clips": 212
+  },
+  "wide-legged-forward-bend": {
+   "acc": 0.8055555555555556,
+   "clips": 36
+  },
+  "dolphin": {
+   "acc": 0.8837209302325582,
+   "clips": 43
+  },
+  "downward-dog": {
+   "acc": 0.9142857142857143,
+   "clips": 245
+  },
+  "intense-side-stretch": {
+   "acc": 0.9830508474576272,
+   "clips": 59
+  },
+  "half-moon": {
+   "acc": 0.8541666666666666,
+   "clips": 48
+  },
+  "extended-triangle": {
+   "acc": 0.9719626168224299,
+   "clips": 107
+  },
+  "extended-side-angle": {
+   "acc": 0.9702970297029703,
+   "clips": 101
+  },
+  "gate": {
+   "acc": 0.7659574468085106,
+   "clips": 47
+  },
+  "warrior-1": {
+   "acc": 0.6590909090909091,
+   "clips": 44
+  },
+  "reverse-warrior": {
+   "acc": 0.8775510204081632,
+   "clips": 49
+  },
+  "low-lunge": {
+   "acc": 0.9090909090909091,
+   "clips": 44
+  },
+  "high-lunge": {
+   "acc": 0.5476190476190477,
+   "clips": 42
+  },
+  "warrior-2": {
+   "acc": 0.8604651162790697,
+   "clips": 43
+  },
+  "warrior-3": {
+   "acc": 0.8936170212765957,
+   "clips": 47
+  },
+  "lord-of-dance": {
+   "acc": 0.9347826086956522,
+   "clips": 46
+  },
+  "standing-big-toe-hold": {
+   "acc": 1.0,
+   "clips": 41
+  },
+  "standing-split": {
+   "acc": 0.9069767441860465,
+   "clips": 43
+  },
+  "three-legged-dog": {
+   "acc": 0.825,
+   "clips": 40
+  },
+  "easy-sitting": {
+   "acc": 0.8717948717948718,
+   "clips": 39
+  },
+  "cobbler": {
+   "acc": 0.8163265306122449,
+   "clips": 49
+  },
+  "garland": {
+   "acc": 0.9166666666666666,
+   "clips": 48
+  },
+  "staff": {
+   "acc": 0.9361702127659575,
+   "clips": 94
+  },
+  "noose": {
+   "acc": 0.8947368421052632,
+   "clips": 38
+  },
+  "cow-face": {
+   "acc": 0.9534883720930233,
+   "clips": 43
+  },
+  "hero": {
+   "acc": 0.8,
+   "clips": 45
+  },
+  "bharadvaja's-twist": {
+   "acc": 0.8809523809523809,
+   "clips": 42
+  },
+  "half-lord-of-the-fishes": {
+   "acc": 0.7906976744186046,
+   "clips": 43
+  },
+  "monkey": {
+   "acc": 0.8867924528301887,
+   "clips": 53
+  },
+  "wide-angle-seated-forward-bend": {
+   "acc": 0.8181818181818182,
+   "clips": 33
+  },
+  "head-to-knee": {
+   "acc": 0.7551020408163265,
+   "clips": 49
+  },
+  "revolved-head-to-knee": {
+   "acc": 0.8888888888888888,
+   "clips": 54
+  },
+  "seated-forward-bend": {
+   "acc": 0.8181818181818182,
+   "clips": 44
+  },
+  "tortoise-pose": {
+   "acc": 0.65,
+   "clips": 40
+  },
+  "shooting-bow": {
+   "acc": 0.8913043478260869,
+   "clips": 46
+  },
+  "heron": {
+   "acc": 0.926829268292683,
+   "clips": 41
+  },
+  "king-pigeon": {
+   "acc": 0.9347826086956522,
+   "clips": 46
+  },
+  "crane-crow": {
+   "acc": 0.9791666666666666,
+   "clips": 48
+  },
+  "shoulder-pressing": {
+   "acc": 0.9456521739130435,
+   "clips": 92
+  },
+  "cockerel": {
+   "acc": 0.8833333333333333,
+   "clips": 120
+  },
+  "scale": {
+   "acc": 0.9152542372881356,
+   "clips": 59
+  },
+  "firefly": {
+   "acc": 0.7948717948717948,
+   "clips": 39
+  },
+  "balancing-table": {
+   "acc": 0.9090909090909091,
+   "clips": 44
+  },
+  "side-crane-crow": {
+   "acc": 0.6585365853658537,
+   "clips": 41
+  },
+  "eight-angle": {
+   "acc": 0.7619047619047619,
+   "clips": 42
+  },
+  "flying-splits": {
+   "acc": 0.7674418604651163,
+   "clips": 43
+  },
+  "handstand": {
+   "acc": 0.8333333333333334,
+   "clips": 42
+  },
+  "headstand": {
+   "acc": 0.8974358974358975,
+   "clips": 39
+  },
+  "shoulder-stand": {
+   "acc": 0.8372093023255814,
+   "clips": 43
+  },
+  "feather-peacock": {
+   "acc": 0.6666666666666666,
+   "clips": 42
+  },
+  "plow": {
+   "acc": 0.9302325581395349,
+   "clips": 43
+  },
+  "scorpion": {
+   "acc": 0.8421052631578947,
+   "clips": 57
+  },
+  "corpse": {
+   "acc": 0.9578947368421052,
+   "clips": 95
+  },
+  "fish": {
+   "acc": 0.9247311827956989,
+   "clips": 93
+  },
+  "happy-baby": {
+   "acc": 0.8924731182795699,
+   "clips": 93
+  },
+  "reclining-hand-to-big-toe": {
+   "acc": 0.9824561403508771,
+   "clips": 57
+  },
+  "wind-relieving": {
+   "acc": 0.9148936170212766,
+   "clips": 94
+  },
+  "reclining-cobbler": {
+   "acc": 0.945054945054945,
+   "clips": 91
+  },
+  "supine-twist": {
+   "acc": 0.8222222222222222,
+   "clips": 45
+  },
+  "reclining-hero": {
+   "acc": 0.9878048780487805,
+   "clips": 82
+  },
+  "cobra": {
+   "acc": 0.9140625,
+   "clips": 128
+  },
+  "frog": {
+   "acc": 0.875,
+   "clips": 80
+  },
+  "downward-facing-frog": {
+   "acc": 0.6111111111111112,
+   "clips": 36
+  },
+  "locust": {
+   "acc": 0.9272727272727272,
+   "clips": 55
+  },
+  "child": {
+   "acc": 0.8723404255319149,
+   "clips": 47
+  },
+  "extended-puppy": {
+   "acc": 0.8333333333333334,
+   "clips": 48
+  },
+  "lizard": {
+   "acc": 0.851063829787234,
+   "clips": 47
+  },
+  "side-reclining-leg-lift": {
+   "acc": 0.8235294117647058,
+   "clips": 34
+  },
+  "side-plank": {
+   "acc": 0.8541666666666666,
+   "clips": 48
+  },
+  "dolphin-plank": {
+   "acc": 0.525,
+   "clips": 40
+  },
+  "low-plank": {
+   "acc": 0.6078431372549019,
+   "clips": 51
+  },
+  "plank": {
+   "acc": 0.8181818181818182,
+   "clips": 44
+  },
+  "peacock": {
+   "acc": 0.9069767441860465,
+   "clips": 43
+  },
+  "upward-bow": {
+   "acc": 0.9782608695652174,
+   "clips": 46
+  },
+  "upward-facing-two-foot-staff": {
+   "acc": 0.875,
+   "clips": 48
+  },
+  "upward-plank": {
+   "acc": 0.9534883720930233,
+   "clips": 43
+  },
+  "pigeon": {
+   "acc": 0.9069767441860465,
+   "clips": 43
+  },
+  "bridge": {
+   "acc": 0.975609756097561,
+   "clips": 41
+  },
+  "wild-things": {
+   "acc": 0.8297872340425532,
+   "clips": 47
+  },
+  "camel": {
+   "acc": 0.9777777777777777,
+   "clips": 45
+  },
+  "cat": {
+   "acc": 0.8085106382978723,
+   "clips": 47
+  },
+  "cow": {
+   "acc": 0.8478260869565217,
+   "clips": 46
+  },
+  "boat": {
+   "acc": 0.925,
+   "clips": 40
+  },
+  "bow": {
+   "acc": 0.9130434782608695,
+   "clips": 46
+  }
+ },
+ "confusions": [
+  [
+   "standing-forward-bend",
+   "half-way-lift",
+   32
+  ],
+  [
+   "half-way-lift",
+   "standing-forward-bend",
+   26
+  ],
+  [
+   "warrior-1",
+   "high-lunge",
+   10
+  ],
+  [
+   "happy-baby",
+   "wind-relieving",
+   10
+  ],
+  [
+   "standing-forward-bend",
+   "mountain",
+   9
+  ],
+  [
+   "standing-forward-bend",
+   "chair",
+   9
+  ],
+  [
+   "high-lunge",
+   "warrior-1",
+   9
+  ],
+  [
+   "low-plank",
+   "plank",
+   9
+  ],
+  [
+   "cat",
+   "cow",
+   8
+  ],
+  [
+   "feather-peacock",
+   "headstand",
+   7
+  ],
+  [
+   "dolphin-plank",
+   "dolphin",
+   7
+  ],
+  [
+   "downward-dog",
+   "plank",
+   6
+  ],
+  [
+   "eight-angle",
+   "shoulder-pressing",
+   6
+  ],
+  [
+   "cobra",
+   "low-plank",
+   6
+  ],
+  [
+   "frog",
+   "bow",
+   6
+  ],
+  [
+   "cow",
+   "cat",
+   6
+  ],
+  [
+   "mountain",
+   "chair",
+   5
+  ],
+  [
+   "chair",
+   "mountain",
+   5
+  ],
+  [
+   "high-lunge",
+   "lizard",
+   5
+  ],
+  [
+   "head-to-knee",
+   "seated-forward-bend",
+   5
+  ],
+  [
+   "shoulder-stand",
+   "plow",
+   5
+  ],
+  [
+   "dolphin-plank",
+   "plank",
+   5
+  ],
+  [
+   "low-plank",
+   "cobra",
+   5
+  ],
+  [
+   "upward-facing-two-foot-staff",
+   "upward-bow",
+   5
+  ],
+  [
+   "chair",
+   "standing-forward-bend",
+   4
+  ],
+  [
+   "downward-dog",
+   "cobra",
+   4
+  ],
+  [
+   "three-legged-dog",
+   "downward-dog",
+   4
+  ],
+  [
+   "easy-sitting",
+   "scale",
+   4
+  ],
+  [
+   "wide-angle-seated-forward-bend",
+   "seated-forward-bend",
+   4
+  ],
+  [
+   "seated-forward-bend",
+   "head-to-knee",
+   4
+  ],
+  [
+   "tortoise-pose",
+   "shoulder-pressing",
+   4
+  ],
+  [
+   "tortoise-pose",
+   "wide-angle-seated-forward-bend",
+   4
+  ],
+  [
+   "firefly",
+   "shoulder-pressing",
+   4
+  ],
+  [
+   "side-crane-crow",
+   "cockerel",
+   4
+  ],
+  [
+   "headstand",
+   "feather-peacock",
+   4
+  ],
+  [
+   "scorpion",
+   "feather-peacock",
+   4
+  ],
+  [
+   "fish",
+   "corpse",
+   4
+  ],
+  [
+   "half-way-lift",
+   "mountain",
+   3
+  ],
+  [
+   "wide-legged-forward-bend",
+   "intense-side-stretch",
+   3
+  ],
+  [
+   "wide-legged-forward-bend",
+   "half-way-lift",
+   3
+  ]
+ ]
+}

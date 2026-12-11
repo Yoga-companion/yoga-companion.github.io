@@ -1,0 +1,281 @@
+{
+ "utkatakonasana": {
+  "view": "front",
+  "torso": 0,
+  "head": 0,
+  "lArm": [
+   78,
+   19
+  ],
+  "rArm": [
+   282,
+   341
+  ],
+  "lLeg": [
+   112,
+   176
+  ],
+  "rLeg": [
+   248,
+   184
+  ],
+  "lFoot": 133,
+  "rFoot": 229
+ },
+ "ardhacandrasana": {
+  "view": "front",
+  "torso": 272,
+  "head": 300,
+  "lArm": [
+   2,
+   0
+  ],
+  "rArm": [
+   182,
+   180
+  ],
+  "lLeg": [
+   92,
+   90
+  ],
+  "rLeg": [
+   178,
+   180
+  ],
+  "lFoot": 95,
+  "rFoot": 205,
+  "pelvis": 272
+ },
+ "anjaneyasana": {
+  "view": "side",
+  "torso": 12,
+  "head": 18,
+  "lArm": [
+   350,
+   348
+  ],
+  "rArm": [
+   354,
+   350
+  ],
+  "lLeg": [
+   232,
+   272
+  ],
+  "rLeg": [
+   96,
+   180
+  ],
+  "lFoot": 272,
+  "rFoot": 100
+ },
+ "gomukhasana": {
+  "view": "front",
+  "torso": 0,
+  "head": 0,
+  "lArm": [
+   181,
+   261
+  ],
+  "rArm": [
+   346,
+   98
+  ],
+  "lLeg": [
+   118,
+   252
+  ],
+  "rLeg": [
+   242,
+   108
+  ],
+  "lFoot": 200,
+  "rFoot": 160
+ },
+ "bharadvajasana": {
+  "view": "front",
+  "torso": 4,
+  "head": 330,
+  "lArm": [
+   205,
+   150
+  ],
+  "rArm": [
+   186,
+   182
+  ],
+  "lLeg": [
+   104,
+   250
+  ],
+  "rLeg": [
+   112,
+   252
+  ],
+  "lFoot": 260,
+  "rFoot": 262
+ },
+ "upavisthakonasana": {
+  "view": "front",
+  "torso": 0,
+  "lean": 48,
+  "head": 0,
+  "lArm": [
+   150,
+   140
+  ],
+  "rArm": [
+   210,
+   220
+  ],
+  "lLeg": [
+   99,
+   90
+  ],
+  "rLeg": [
+   261,
+   270
+  ],
+  "lFoot": 40,
+  "rFoot": 320
+ },
+ "dandayamanabharmanasana": {
+  "view": "side",
+  "torso": 84,
+  "head": 95,
+  "lArm": [
+   182,
+   180
+  ],
+  "rArm": [
+   88,
+   88
+  ],
+  "lLeg": [
+   272,
+   270
+  ],
+  "rLeg": [
+   182,
+   272
+  ],
+  "lFoot": 250,
+  "rFoot": 274
+ },
+ "suptamatsyendrasana": {
+  "view": "side",
+  "torso": 270,
+  "head": 272,
+  "lArm": [
+   250,
+   262
+  ],
+  "rArm": [
+   258,
+   268
+  ],
+  "lLeg": [
+   42,
+   140
+  ],
+  "rLeg": [
+   90,
+   90
+  ],
+  "lFoot": 150,
+  "rFoot": 20
+ },
+ "anantasana": {
+  "view": "front",
+  "torso": 272,
+  "head": 275,
+  "lArm": [
+   12,
+   18
+  ],
+  "rArm": [
+   272,
+   250
+  ],
+  "lLeg": [
+   14,
+   12
+  ],
+  "rLeg": [
+   90,
+   90
+  ],
+  "lFoot": 30,
+  "rFoot": 100,
+  "pelvis": 272
+ },
+ "ekapadarajakapotasana": {
+  "view": "side",
+  "torso": 2,
+  "head": 0,
+  "lArm": [
+   182,
+   180
+  ],
+  "rArm": [
+   178,
+   176
+  ],
+  "lLeg": [
+   262,
+   270
+  ],
+  "rLeg": [
+   115,
+   250
+  ],
+  "lFoot": 272,
+  "rFoot": 250
+ },
+ "virabhadrasana3": {
+  "view": "side",
+  "torso": 88,
+  "head": 92,
+  "lArm": [
+   86,
+   88
+  ],
+  "rArm": [
+   90,
+   90
+  ],
+  "lLeg": [
+   272,
+   270
+  ],
+  "rLeg": [
+   180,
+   180
+  ],
+  "lFoot": 185,
+  "rFoot": 100
+ },
+ "ardhauttanasana": {
+  "view": "side",
+  "torso": 95,
+  "head": 100,
+  "lArm": [
+   175,
+   178
+  ],
+  "rArm": [
+   172,
+   175
+  ],
+  "lLeg": [
+   178,
+   180
+  ],
+  "rLeg": [
+   180,
+   182
+  ],
+  "lFoot": 100,
+  "rFoot": 102
+ }
+}

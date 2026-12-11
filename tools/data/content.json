@@ -1,0 +1,3153 @@
+[
+ {
+  "key": "goddess",
+  "id": "utkatakonasana",
+  "cat": "standing",
+  "symmetric": true,
+  "camera": "front",
+  "hold": 20,
+  "names": {
+   "sa": "उत्कटकोणासन",
+   "iast": "Utkaṭa Koṇāsana",
+   "en": "Goddess pose"
+  },
+  "meaning": "utkaṭa — powerful, fierce; koṇa — angle.",
+  "form": [
+   "Stand with the feet wide apart, toes turned out.",
+   "Bend the knees over the toes and lower the hips toward knee height.",
+   "Keep the torso upright; bend the elbows at shoulder height or join the palms at the chest."
+  ],
+  "benefit": "Strengthens the legs and hips and opens the inner thighs.",
+  "care": "Keep the knees tracking over the toes, and stay a little higher if the knees complain.",
+  "sideA": null,
+  "checks": [
+   {
+    "f": "knee_A",
+    "min": 80,
+    "max": 135,
+    "lo": "Rise a little — keep your {A} knee over your ankle.",
+    "hi": "Bend your {A} knee more — sink your hips lower."
+   },
+   {
+    "f": "knee_B",
+    "min": 80,
+    "max": 135,
+    "lo": "Rise a little — keep your {B} knee over your ankle.",
+    "hi": "Bend your {B} knee more — sink your hips lower."
+   },
+   {
+    "f": "legSpread",
+    "min": 45,
+    "lo": "Step your feet wider apart."
+   },
+   {
+    "f": "torsoUp",
+    "max": 20,
+    "hi": "Keep your torso upright — shoulders over hips."
+   }
+  ]
+ },
+ {
+  "key": "eagle",
+  "id": "garudasana",
+  "cat": "balancing",
+  "symmetric": false,
+  "camera": "front",
+  "hold": 20,
+  "names": {
+   "sa": "गरुडासन",
+   "iast": "Garuḍāsana",
+   "en": "Eagle pose"
+  },
+  "meaning": "Garuḍa — king of the birds, the eagle on whom Viṣṇu rides.",
+  "form": [
+   "Bend the knees a little, lift one leg and cross it over the other thigh, hooking the foot behind the standing calf if it reaches.",
+   "Cross one arm under the other at the elbows and wrap the forearms, palms or backs of the hands together.",
+   "Sit a little lower, lift the elbows to shoulder height and keep the chest upright."
+  ],
+  "benefit": "Strengthens the legs and ankles, stretches the shoulders and upper back, and trains balance.",
+  "care": "Rest the toes of the wrapped leg on the floor if balance or the knees complain, and keep the standing knee over the foot.",
+  "sideA": "standing leg",
+  "checks": [
+   {
+    "f": "knee_A",
+    "min": 100,
+    "max": 160,
+    "lo": "Rise a little out of your standing ({A}) knee.",
+    "hi": "Bend your standing ({A}) knee — sit a little lower."
+   },
+   {
+    "f": "knee_B",
+    "max": 110,
+    "hi": "Bend your {B} knee and wrap the leg over your standing thigh."
+   },
+   {
+    "f": "footLift_B",
+    "min": 0.15,
+    "lo": "Lift your {B} foot off the floor; hook it behind your calf if it reaches.",
+    "w": 0.7
+   },
+   {
+    "f": "torsoUp",
+    "max": 30,
+    "hi": "Lift your chest — keep your spine upright."
+   },
+   {
+    "f": "shoulder_A",
+    "min": 70,
+    "lo": "Lift your {A} elbow to shoulder height.",
+    "w": 0.7
+   },
+   {
+    "f": "shoulder_B",
+    "min": 70,
+    "lo": "Lift your {B} elbow to shoulder height.",
+    "w": 0.7
+   }
+  ]
+ },
+ {
+  "key": "half-way-lift",
+  "id": "ardhauttanasana",
+  "cat": "standing",
+  "symmetric": true,
+  "camera": "side",
+  "hold": 15,
+  "names": {
+   "sa": "अर्ध उत्तानासन",
+   "iast": "Ardha Uttānāsana",
+   "en": "Half-way lift"
+  },
+  "meaning": "ardha — half; uttāna — an intense stretch.",
+  "form": [
+   "From a standing forward fold, bring the fingertips to the shins or the floor.",
+   "Lift the chest and lengthen the spine until the back is flat, about parallel to the floor.",
+   "Keep the legs straight and the neck long, gazing slightly forward."
+  ],
+  "benefit": "Strengthens the back muscles and stretches the hamstrings.",
+  "care": "Bend the knees or slide the hands higher up the legs to keep the back flat rather than rounded.",
+  "sideA": null,
+  "checks": [
+   {
+    "f": "torsoUp",
+    "min": 65,
+    "max": 115,
+    "lo": "Hinge forward until your back is nearly level.",
+    "hi": "Lift your chest until your back is flat."
+   },
+   {
+    "f": "knee_A",
+    "min": 150,
+    "lo": "Straighten your {A} leg — a small bend is fine."
+   },
+   {
+    "f": "knee_B",
+    "min": 150,
+    "lo": "Straighten your {B} leg — a small bend is fine."
+   },
+   {
+    "f": "hip_A",
+    "min": 60,
+    "max": 120,
+    "lo": "Lift your chest away from your thighs.",
+    "hi": "Hinge more from your hips.",
+    "w": 0.6
+   },
+   {
+    "f": "hip_B",
+    "min": 60,
+    "max": 120,
+    "lo": "Lift your chest away from your thighs.",
+    "hi": "Hinge more from your hips.",
+    "w": 0.6
+   }
+  ],
+  "calibrate": false,
+  "calibrateNote": "3DYoga90's half-way-lift clips mostly end in a full fold (median hip angle 41°), so measuring them would turn this into Uttanasana"
+ },
+ {
+  "key": "wide-legged-forward-bend",
+  "id": "prasaritapadottanasana",
+  "cat": "standing",
+  "symmetric": true,
+  "camera": "front",
+  "hold": 30,
+  "names": {
+   "sa": "प्रसारितपादोत्तानासन",
+   "iast": "Prasārita Pādottānāsana",
+   "en": "Wide-legged forward bend"
+  },
+  "meaning": "prasārita — spread out; pāda — foot; uttāna — an intense stretch.",
+  "form": [
+   "Step the feet wide apart, outer edges parallel.",
+   "With straight legs, hinge from the hips and fold forward, hands to the floor between the feet.",
+   "Let the crown of the head descend toward the floor, weight slightly forward on the feet."
+  ],
+  "benefit": "Stretches the hamstrings and inner legs and lets the spine hang.",
+  "care": "Rest the hands on blocks and keep the back long if the hamstrings are tight; come up slowly.",
+  "sideA": null,
+  "checks": [
+   {
+    "f": "legSpread",
+    "min": 45,
+    "lo": "Step your feet wider apart."
+   },
+   {
+    "f": "torsoUp",
+    "min": 110,
+    "lo": "Fold deeper — let the crown of your head move toward the floor."
+   },
+   {
+    "f": "knee_A",
+    "min": 155,
+    "lo": "Straighten your {A} leg."
+   },
+   {
+    "f": "knee_B",
+    "min": 155,
+    "lo": "Straighten your {B} leg."
+   },
+   {
+    "f": "hip_A",
+    "max": 100,
+    "hi": "Hinge more from your hips.",
+    "w": 0.6
+   },
+   {
+    "f": "hip_B",
+    "max": 100,
+    "hi": "Hinge more from your hips.",
+    "w": 0.6
+   }
+  ]
+ },
+ {
+  "key": "dolphin",
+  "id": "ardhapinchamayurasana",
+  "cat": "arm-support",
+  "symmetric": true,
+  "camera": "side",
+  "hold": 20,
+  "names": {
+   "sa": "अर्धपिञ्चमयूरासन",
+   "iast": "Ardha Piñcha Mayūrāsana",
+   "en": "Dolphin"
+  },
+  "meaning": "ardha — half; piñcha — feather; mayūra — peacock: a preparation for the forearm balance.",
+  "form": [
+   "From hands and knees, lower onto the forearms, elbows under the shoulders and forearms parallel.",
+   "Tuck the toes and lift the hips up and back into an inverted V.",
+   "Press the forearms down, lift the shoulders away from the floor and straighten the legs as far as the back stays long."
+  ],
+  "benefit": "Strengthens the shoulders, arms and upper back and stretches the hamstrings.",
+  "care": "Keep the knees bent to keep the back long, and skip it with a shoulder injury or if you have been told to avoid inversions.",
+  "sideA": null,
+  "checks": [
+   {
+    "f": "torsoUp",
+    "min": 110,
+    "max": 165,
+    "lo": "Lift your hips higher.",
+    "hi": "Walk your feet back a little."
+   },
+   {
+    "f": "elbow_A",
+    "max": 120,
+    "hi": "Lower onto your {A} forearm, elbow under your shoulder."
+   },
+   {
+    "f": "elbow_B",
+    "max": 120,
+    "hi": "Lower onto your {B} forearm, elbow under your shoulder."
+   },
+   {
+    "f": "knee_A",
+    "min": 145,
+    "lo": "Straighten your {A} leg; heels toward the floor.",
+    "w": 0.8
+   },
+   {
+    "f": "knee_B",
+    "min": 145,
+    "lo": "Straighten your {B} leg; heels toward the floor.",
+    "w": 0.8
+   }
+  ]
+ },
+ {
+  "key": "intense-side-stretch",
+  "id": "parsvottanasana",
+  "cat": "standing",
+  "symmetric": false,
+  "camera": "side",
+  "hold": 20,
+  "names": {
+   "sa": "पार्श्वोत्तानासन",
+   "iast": "Pārśvottānāsana",
+   "en": "Intense side stretch"
+  },
+  "meaning": "pārśva — side, flank; uttāna — an intense stretch.",
+  "form": [
+   "Step one foot back about a leg’s length, back foot turned in, hips facing forward.",
+   "Join the palms behind the back, or hold the elbows, and lift the chest.",
+   "Keeping both legs straight, fold forward over the front leg, leading with the chest."
+  ],
+  "benefit": "Stretches the back of the front leg and the shoulders, and trains balance.",
+  "care": "Rest the hands on blocks beside the front foot if the hamstrings or shoulders are tight, and keep the front knee soft rather than locked.",
+  "sideA": "front leg",
+  "checks": [
+   {
+    "f": "knee_A",
+    "min": 155,
+    "lo": "Straighten your front ({A}) leg — a micro-bend is fine."
+   },
+   {
+    "f": "knee_B",
+    "min": 160,
+    "lo": "Straighten your back ({B}) leg."
+   },
+   {
+    "f": "legSpread",
+    "min": 40,
+    "lo": "Step your feet a little further apart."
+   },
+   {
+    "f": "torsoUp",
+    "min": 70,
+    "lo": "Fold further forward over your front leg."
+   },
+   {
+    "f": "hip_A",
+    "max": 85,
+    "hi": "Hinge forward from your front ({A}) hip, chest toward the knee.",
+    "w": 0.7
+   }
+  ]
+ },
+ {
+  "key": "half-moon",
+  "id": "ardhacandrasana",
+  "cat": "balancing",
+  "symmetric": false,
+  "camera": "front",
+  "hold": 20,
+  "names": {
+   "sa": "अर्धचन्द्रासन",
+   "iast": "Ardha Candrāsana",
+   "en": "Half moon"
+  },
+  "meaning": "ardha — half; candra — the moon.",
+  "form": [
+   "From triangle, bend the front knee and place the hand on the floor or a block about a foot ahead of the front foot.",
+   "Straighten the standing leg as you lift the back leg to hip height, foot flexed.",
+   "Stack the hips, turn the chest to the side and stretch the top arm straight up."
+  ],
+  "benefit": "Strengthens the standing leg and trains balance while opening the hips and chest.",
+  "care": "Use a block under the lower hand, and keep the gaze down if balance or the neck is unsteady.",
+  "sideA": "standing leg",
+  "checks": [
+   {
+    "f": "knee_A",
+    "min": 155,
+    "lo": "Straighten your standing ({A}) leg."
+   },
+   {
+    "f": "knee_B",
+    "min": 155,
+    "lo": "Straighten your lifted ({B}) leg.",
+    "w": 0.7
+   },
+   {
+    "f": "thighUp_B",
+    "min": 60,
+    "max": 110,
+    "lo": "Lower your {B} leg to hip height.",
+    "hi": "Lift your {B} leg to hip height."
+   },
+   {
+    "f": "torsoUp",
+    "min": 60,
+    "max": 110,
+    "lo": "Tip your torso further over your standing leg.",
+    "hi": "Lift your chest level with the floor."
+   },
+   {
+    "f": "armUp_B",
+    "max": 35,
+    "hi": "Reach your top ({B}) arm straight up."
+   },
+   {
+    "f": "armUp_A",
+    "min": 140,
+    "lo": "Reach your lower ({A}) hand down to the floor or a block.",
+    "w": 0.5
+   }
+  ]
+ },
+ {
+  "key": "extended-side-angle",
+  "id": "utthitaparsvakonasana",
+  "cat": "standing",
+  "symmetric": false,
+  "camera": "front",
+  "hold": 20,
+  "names": {
+   "sa": "उत्थित पार्श्वकोणासन",
+   "iast": "Utthita Pārśvakoṇāsana",
+   "en": "Extended side angle"
+  },
+  "meaning": "utthita — extended; pārśva — side, flank; koṇa — angle.",
+  "form": [
+   "Stand with the feet wide; turn the front foot out and bend the front knee over the ankle.",
+   "Rest the front forearm on the thigh, or the hand on the floor or a block beside the front foot.",
+   "Stretch the top arm over the ear in one long line from the back heel to the fingertips."
+  ],
+  "benefit": "Strengthens the legs and stretches the side of the body from heel to hand.",
+  "care": "Rest the forearm on the thigh instead of reaching for the floor if the side body strains, and keep the front knee over the ankle.",
+  "sideA": "front leg",
+  "checks": [
+   {
+    "f": "knee_A",
+    "min": 75,
+    "max": 125,
+    "lo": "Ease up — keep your front ({A}) knee above the ankle.",
+    "hi": "Bend your front ({A}) knee deeper."
+   },
+   {
+    "f": "knee_B",
+    "min": 160,
+    "lo": "Straighten your back ({B}) leg."
+   },
+   {
+    "f": "legSpread",
+    "min": 60,
+    "lo": "Step your feet wider apart."
+   },
+   {
+    "f": "torsoUp",
+    "min": 45,
+    "max": 90,
+    "lo": "Lean further out over your front thigh.",
+    "hi": "Lift a little — lengthen the underside of your waist."
+   },
+   {
+    "f": "shoulder_B",
+    "min": 140,
+    "lo": "Stretch your top ({B}) arm over your ear."
+   },
+   {
+    "f": "elbow_B",
+    "min": 150,
+    "lo": "Straighten your top ({B}) arm.",
+    "w": 0.5
+   }
+  ]
+ },
+ {
+  "key": "gate",
+  "id": "parighasana",
+  "cat": "kneeling",
+  "symmetric": false,
+  "camera": "front",
+  "hold": 20,
+  "names": {
+   "sa": "परिघासन",
+   "iast": "Parighāsana",
+   "en": "Gate pose"
+  },
+  "meaning": "parigha — the bar or beam used to shut a gate.",
+  "form": [
+   "Kneel upright, then stretch one leg out to the side, foot in line with the kneeling knee.",
+   "Inhale and lift the arms out to shoulder height.",
+   "Exhale and bend sideways over the straight leg, lower hand on the shin, top arm reaching over the ear."
+  ],
+  "benefit": "Stretches the side of the body and the inner thigh of the outstretched leg.",
+  "care": "Pad the kneeling knee, and bend only as far as both sides of the waist stay long.",
+  "sideA": "outstretched leg",
+  "checks": [
+   {
+    "f": "knee_A",
+    "min": 155,
+    "lo": "Straighten your outstretched ({A}) leg."
+   },
+   {
+    "f": "knee_B",
+    "max": 120,
+    "hi": "Kneel on your {B} knee."
+   },
+   {
+    "f": "thighUp_B",
+    "min": 150,
+    "lo": "Keep your hip stacked over your kneeling ({B}) knee."
+   },
+   {
+    "f": "torsoUp",
+    "min": 25,
+    "max": 85,
+    "lo": "Bend further to the side over your {A} leg.",
+    "hi": "Come up a little — lengthen both sides of your waist."
+   },
+   {
+    "f": "shoulder_B",
+    "min": 130,
+    "lo": "Reach your top ({B}) arm up over your ear."
+   },
+   {
+    "f": "legSpread",
+    "min": 45,
+    "lo": "Stretch your {A} leg further out to the side.",
+    "w": 0.6
+   }
+  ]
+ },
+ {
+  "key": "reverse-warrior",
+  "id": "viparitavirabhadrasana",
+  "cat": "standing",
+  "symmetric": false,
+  "camera": "front",
+  "hold": 20,
+  "names": {
+   "sa": "विपरीत वीरभद्रासन",
+   "iast": "Viparīta Vīrabhadrāsana",
+   "en": "Reverse warrior"
+  },
+  "meaning": "viparīta — reversed; a modern variation of the warrior poses named after Vīrabhadra.",
+  "form": [
+   "Come into Warrior II, front knee bent over the ankle.",
+   "Turn the front palm up and sweep that arm up and back overhead.",
+   "Slide the back hand lightly down the back leg, keeping the front knee bent and both sides of the waist long."
+  ],
+  "benefit": "Strengthens the legs and stretches the side of the body.",
+  "care": "Keep your weight in the legs rather than leaning on the back hand, and keep the neck relaxed.",
+  "sideA": "front leg",
+  "checks": [
+   {
+    "f": "knee_A",
+    "min": 75,
+    "max": 130,
+    "lo": "Ease up — keep your front ({A}) knee above the ankle.",
+    "hi": "Bend your front ({A}) knee deeper."
+   },
+   {
+    "f": "knee_B",
+    "min": 160,
+    "lo": "Straighten your back ({B}) leg."
+   },
+   {
+    "f": "legSpread",
+    "min": 55,
+    "lo": "Step your feet wider apart."
+   },
+   {
+    "f": "armUp_A",
+    "max": 45,
+    "hi": "Reach your front ({A}) arm up overhead."
+   },
+   {
+    "f": "armUp_B",
+    "min": 120,
+    "lo": "Slide your back ({B}) hand down your back leg.",
+    "w": 0.7
+   },
+   {
+    "f": "torsoUp",
+    "min": 10,
+    "max": 45,
+    "lo": "Lean back a little over your back leg.",
+    "hi": "Lift your chest — don’t sink onto the back leg."
+   }
+  ]
+ },
+ {
+  "key": "low-lunge",
+  "id": "anjaneyasana",
+  "cat": "kneeling",
+  "symmetric": false,
+  "camera": "side",
+  "hold": 20,
+  "names": {
+   "sa": "आञ्जनेयासन",
+   "iast": "Āñjaneyāsana",
+   "en": "Low lunge"
+  },
+  "meaning": "Āñjaneya — son of Añjanā, a name of Hanumān.",
+  "form": [
+   "From a lunge, lower the back knee to the mat and slide the back foot away, top of the foot down.",
+   "Keep the front knee over the ankle and let the hips sink forward and down.",
+   "Lift the chest and reach the arms up beside the ears."
+  ],
+  "benefit": "Stretches the front of the back hip and thigh and strengthens the front leg.",
+  "care": "Pad the back knee, and keep the front knee from moving past the toes.",
+  "sideA": "front leg",
+  "checks": [
+   {
+    "f": "knee_A",
+    "min": 70,
+    "max": 120,
+    "lo": "Step your front ({A}) foot forward — knee over the ankle.",
+    "hi": "Bend your front ({A}) knee more — sink your hips forward."
+   },
+   {
+    "f": "knee_B",
+    "min": 100,
+    "max": 165,
+    "lo": "Slide your back ({B}) knee further back.",
+    "hi": "Lower your back ({B}) knee to the mat."
+   },
+   {
+    "f": "thighUp_B",
+    "max": 160,
+    "hi": "Sink your hips forward and down."
+   },
+   {
+    "f": "torsoUp",
+    "max": 25,
+    "hi": "Lift your torso upright."
+   },
+   {
+    "f": "armUp_A",
+    "max": 40,
+    "hi": "Reach your {A} arm up beside your ear.",
+    "w": 0.5
+   },
+   {
+    "f": "armUp_B",
+    "max": 40,
+    "hi": "Reach your {B} arm up beside your ear.",
+    "w": 0.5
+   }
+  ]
+ },
+ {
+  "key": "high-lunge",
+  "id": "astacandrasana",
+  "cat": "standing",
+  "symmetric": false,
+  "camera": "side",
+  "hold": 20,
+  "names": {
+   "sa": "अष्टचन्द्रासन",
+   "iast": "Aṣṭa Candrāsana",
+   "en": "High lunge (crescent)"
+  },
+  "meaning": "aṣṭa — eight; candra — moon: a modern studio name for the crescent-shaped high lunge.",
+  "form": [
+   "From standing, step one foot far back and stay on the ball of the back foot, heel lifted.",
+   "Bend the front knee over the ankle and keep the back leg straight and strong.",
+   "Face the hips forward, lift the torso upright and reach the arms up beside the ears."
+  ],
+  "benefit": "Strengthens the legs and stretches the front of the back hip.",
+  "care": "Lower the back knee to the mat (low lunge) if balance is shaky, and keep the front knee over the ankle.",
+  "sideA": "front leg",
+  "checks": [
+   {
+    "f": "knee_A",
+    "min": 75,
+    "max": 125,
+    "lo": "Ease up — keep your front ({A}) knee above the ankle.",
+    "hi": "Bend your front ({A}) knee deeper."
+   },
+   {
+    "f": "knee_B",
+    "min": 155,
+    "lo": "Straighten your back ({B}) leg — lift the back knee."
+   },
+   {
+    "f": "legSpread",
+    "min": 55,
+    "lo": "Step your back foot further back."
+   },
+   {
+    "f": "torsoUp",
+    "max": 20,
+    "hi": "Lift your torso upright over your hips."
+   },
+   {
+    "f": "armUp_A",
+    "max": 40,
+    "hi": "Reach your {A} arm up beside your ear.",
+    "w": 0.6
+   },
+   {
+    "f": "armUp_B",
+    "max": 40,
+    "hi": "Reach your {B} arm up beside your ear.",
+    "w": 0.6
+   }
+  ],
+  "doubt": "Aṣṭa Candrāsana is a modern studio name (the “eight” is unexplained) and not in Light on Yoga; some teachers call high lunge Utthita Aśva Sañcalanāsana, and “crescent lunge” sometimes means the knee-down Āñjaneyāsana."
+ },
+ {
+  "key": "warrior-3",
+  "id": "virabhadrasana3",
+  "cat": "balancing",
+  "symmetric": false,
+  "camera": "side",
+  "hold": 15,
+  "names": {
+   "sa": "वीरभद्रासन ३",
+   "iast": "Vīrabhadrāsana III",
+   "en": "Warrior III"
+  },
+  "meaning": "The third of the warrior poses named after Vīrabhadra.",
+  "form": [
+   "From a high lunge, shift your weight onto the front foot.",
+   "Straighten the standing leg as you lift the back leg until it is level with the hips.",
+   "Tip the torso forward so arms, torso and lifted leg make one line parallel to the floor."
+  ],
+  "benefit": "Strengthens the standing leg, back and buttocks and trains balance.",
+  "care": "Keep a micro-bend in the standing knee, and rest the hands on blocks or a wall if balance is hard.",
+  "sideA": "standing leg",
+  "checks": [
+   {
+    "f": "knee_A",
+    "min": 155,
+    "lo": "Straighten your standing ({A}) leg."
+   },
+   {
+    "f": "knee_B",
+    "min": 160,
+    "lo": "Straighten your lifted ({B}) leg.",
+    "w": 0.7
+   },
+   {
+    "f": "thighUp_B",
+    "min": 70,
+    "max": 110,
+    "lo": "Lower your {B} leg to hip height.",
+    "hi": "Lift your {B} leg to hip height."
+   },
+   {
+    "f": "torsoUp",
+    "min": 70,
+    "max": 110,
+    "lo": "Tip your torso forward toward level.",
+    "hi": "Lift your chest level with your hips."
+   },
+   {
+    "f": "hip_B",
+    "min": 155,
+    "lo": "Make one long line from your head to your lifted heel."
+   }
+  ]
+ },
+ {
+  "key": "lord-of-dance",
+  "id": "natarajasana",
+  "cat": "balancing",
+  "symmetric": false,
+  "camera": "side",
+  "hold": 15,
+  "names": {
+   "sa": "नटराजासन",
+   "iast": "Naṭarājāsana",
+   "en": "Lord of the dance"
+  },
+  "meaning": "Naṭarāja — lord of dancers, Śiva as the cosmic dancer.",
+  "form": [
+   "Stand on one leg, bend the other knee and hold the inside of that foot or ankle behind you.",
+   "Reach the free arm forward and up.",
+   "Press the foot back into the hand to lift the leg as the chest tips forward, keeping the hips level."
+  ],
+  "benefit": "Strengthens the standing leg, stretches the front of the lifted hip and the chest, and trains balance.",
+  "care": "Use a strap around the foot or hold a wall, and go only as far as your lower back is comfortable.",
+  "sideA": "standing leg",
+  "checks": [
+   {
+    "f": "knee_A",
+    "min": 160,
+    "lo": "Straighten your standing ({A}) leg."
+   },
+   {
+    "f": "footLift_B",
+    "min": 0.8,
+    "lo": "Kick your {B} foot back and up into your hand."
+   },
+   {
+    "f": "knee_B",
+    "max": 120,
+    "hi": "Bend your {B} knee and hold the foot behind you.",
+    "w": 0.6
+   },
+   {
+    "f": "thighUp_B",
+    "max": 150,
+    "hi": "Lift your {B} knee higher behind you.",
+    "w": 0.7
+   },
+   {
+    "f": "torsoUp",
+    "min": 15,
+    "max": 70,
+    "lo": "Tip your chest forward a little as you kick back.",
+    "hi": "Lift your chest — keep it rising as the leg lifts."
+   },
+   {
+    "f": "armUp_A",
+    "max": 70,
+    "hi": "Reach your {A} arm forward and up."
+   }
+  ]
+ },
+ {
+  "key": "standing-big-toe-hold",
+  "id": "utthitahastapadangusthasana",
+  "cat": "balancing",
+  "symmetric": false,
+  "camera": "side",
+  "hold": 15,
+  "names": {
+   "sa": "उत्थित हस्तपादाङ्गुष्ठासन",
+   "iast": "Utthita Hasta Pādāṅguṣṭhāsana",
+   "en": "Standing big-toe hold"
+  },
+  "meaning": "utthita — extended; hasta — hand; pāda — foot; aṅguṣṭha — big toe.",
+  "form": [
+   "Stand on one leg, draw the other knee up and hook the big toe with the first two fingers of the same hand.",
+   "Stand tall and extend the lifted leg forward, straightening it as far as the spine stays upright.",
+   "Rest the free hand on the hip."
+  ],
+  "benefit": "Strengthens the standing leg, stretches the back of the lifted leg and trains balance.",
+  "care": "Keep the lifted knee bent or use a strap so the spine stays upright and the lower back is protected.",
+  "sideA": "standing leg",
+  "checks": [
+   {
+    "f": "knee_A",
+    "min": 160,
+    "lo": "Straighten your standing ({A}) leg."
+   },
+   {
+    "f": "knee_B",
+    "min": 140,
+    "lo": "Straighten your lifted ({B}) leg as far as your back stays tall.",
+    "w": 0.7
+   },
+   {
+    "f": "thighUp_B",
+    "max": 110,
+    "hi": "Lift your {B} leg toward hip height."
+   },
+   {
+    "f": "footLift_B",
+    "min": 1,
+    "lo": "Lift your {B} foot higher.",
+    "w": 0.6
+   },
+   {
+    "f": "torsoUp",
+    "max": 20,
+    "hi": "Stand tall — keep your torso upright."
+   }
+  ]
+ },
+ {
+  "key": "three-legged-dog",
+  "id": "ekapadaadhomukhasvanasana",
+  "cat": "arm-support",
+  "symmetric": false,
+  "camera": "side",
+  "hold": 15,
+  "names": {
+   "sa": "एकपाद अधोमुखश्वानासन",
+   "iast": "Eka Pāda Adho Mukha Śvānāsana",
+   "en": "Three-legged dog"
+  },
+  "meaning": "eka — one; pāda — foot, leg; adho mukha śvāna — downward-facing dog.",
+  "form": [
+   "Come into Downward-facing dog.",
+   "Keeping the hips level, lift one leg straight up behind you in line with the torso.",
+   "Press evenly through both hands and reach the standing heel toward the floor."
+  ],
+  "benefit": "Strengthens the arms and shoulders and stretches the hamstrings and calves.",
+  "care": "Lift the leg only as high as you can keep the hips level and the arms straight; go gently with sore wrists.",
+  "sideA": "lifted leg",
+  "checks": [
+   {
+    "f": "footLift_A",
+    "min": 1.2,
+    "lo": "Lift your {A} leg higher behind you."
+   },
+   {
+    "f": "knee_A",
+    "min": 150,
+    "lo": "Straighten your lifted ({A}) leg."
+   },
+   {
+    "f": "knee_B",
+    "min": 145,
+    "lo": "Straighten your standing ({B}) leg; heel toward the floor.",
+    "w": 0.7
+   },
+   {
+    "f": "torsoUp",
+    "min": 105,
+    "max": 165,
+    "lo": "Lift your hips higher.",
+    "hi": "Walk your hands forward a little."
+   },
+   {
+    "f": "elbow_A",
+    "min": 150,
+    "lo": "Straighten your {A} arm.",
+    "w": 0.8
+   },
+   {
+    "f": "elbow_B",
+    "min": 150,
+    "lo": "Straighten your {B} arm.",
+    "w": 0.8
+   }
+  ]
+ },
+ {
+  "key": "easy-sitting",
+  "id": "sukhasana",
+  "cat": "seated",
+  "symmetric": true,
+  "camera": "front",
+  "hold": 60,
+  "names": {
+   "sa": "सुखासन",
+   "iast": "Sukhāsana",
+   "en": "Easy pose"
+  },
+  "meaning": "sukha — ease, comfort, happiness.",
+  "form": [
+   "Sit and cross the shins, each foot beneath the opposite knee.",
+   "Root the sitting bones and lengthen the spine upward.",
+   "Rest the hands on the knees and relax the shoulders."
+  ],
+  "benefit": "A steady, comfortable seat for breathing and meditation.",
+  "care": "Sit on a folded blanket so the knees are level with or below the hips, and change the cross of the legs halfway.",
+  "sideA": null,
+  "checks": [
+   {
+    "f": "torsoUp",
+    "max": 15,
+    "hi": "Sit tall — stack your shoulders over your hips."
+   },
+   {
+    "f": "knee_A",
+    "max": 75,
+    "hi": "Draw your {A} foot in and cross your shins.",
+    "w": 0.8
+   },
+   {
+    "f": "knee_B",
+    "max": 75,
+    "hi": "Draw your {B} foot in and cross your shins.",
+    "w": 0.8
+   },
+   {
+    "f": "thighUp_A",
+    "min": 55,
+    "lo": "Sit on a folded blanket so your {A} knee can drop lower.",
+    "w": 0.5
+   },
+   {
+    "f": "thighUp_B",
+    "min": 55,
+    "lo": "Sit on a folded blanket so your {B} knee can drop lower.",
+    "w": 0.5
+   },
+   {
+    "f": "hipLift",
+    "max": 0.4,
+    "hi": "Sit down on the mat.",
+    "w": 0.7
+   }
+  ]
+ },
+ {
+  "key": "cobbler",
+  "id": "baddhakonasana",
+  "cat": "seated",
+  "symmetric": true,
+  "camera": "front",
+  "hold": 45,
+  "names": {
+   "sa": "बद्धकोणासन",
+   "iast": "Baddha Koṇāsana",
+   "en": "Bound angle (cobbler)"
+  },
+  "meaning": "baddha — bound; koṇa — angle; Indian cobblers traditionally sit this way.",
+  "form": [
+   "Sit and bring the soles of the feet together, heels drawn toward the pelvis.",
+   "Hold the feet with the hands and let the knees open out and down.",
+   "Lengthen the spine upward and relax the shoulders."
+  ],
+  "benefit": "Opens the hips and stretches the inner thighs.",
+  "care": "Support high knees with blocks or cushions, and never press the knees down by force.",
+  "sideA": null,
+  "checks": [
+   {
+    "f": "knee_A",
+    "max": 60,
+    "hi": "Draw your {A} heel closer to your pelvis.",
+    "w": 0.8
+   },
+   {
+    "f": "knee_B",
+    "max": 60,
+    "hi": "Draw your {B} heel closer to your pelvis.",
+    "w": 0.8
+   },
+   {
+    "f": "thighUp_A",
+    "min": 65,
+    "lo": "Let your {A} knee relax down and out."
+   },
+   {
+    "f": "thighUp_B",
+    "min": 65,
+    "lo": "Let your {B} knee relax down and out."
+   },
+   {
+    "f": "torsoUp",
+    "max": 20,
+    "hi": "Sit tall — lift through the crown of your head."
+   },
+   {
+    "f": "handReach",
+    "max": 0.5,
+    "hi": "Hold your feet with your hands.",
+    "w": 0.6
+   }
+  ]
+ },
+ {
+  "key": "garland",
+  "id": "malasana",
+  "cat": "standing",
+  "symmetric": true,
+  "camera": "front",
+  "hold": 30,
+  "names": {
+   "sa": "मालासन",
+   "iast": "Mālāsana",
+   "en": "Garland pose"
+  },
+  "meaning": "mālā — garland; Light on Yoga gives the name to a deeper, bound version of this squat.",
+  "form": [
+   "Stand with the feet a little wider than the hips, toes turned out.",
+   "Bend the knees and lower the hips into a deep squat, heels down if they reach.",
+   "Join the palms at the chest and press the elbows against the inner knees to lengthen the spine."
+  ],
+  "benefit": "Opens the hips and groins and stretches the ankles and lower back.",
+  "care": "Rest the heels on a folded blanket if they lift, and ease off if the knees hurt.",
+  "sideA": null,
+  "checks": [
+   {
+    "f": "knee_A",
+    "max": 70,
+    "hi": "Sink your hips lower into the squat."
+   },
+   {
+    "f": "knee_B",
+    "max": 70,
+    "hi": "Sink your hips lower into the squat."
+   },
+   {
+    "f": "hipLift",
+    "max": 0.7,
+    "hi": "Lower your hips toward your heels.",
+    "w": 0.7
+   },
+   {
+    "f": "torsoUp",
+    "max": 40,
+    "hi": "Lift your chest — lengthen your spine upward."
+   },
+   {
+    "f": "elbow_A",
+    "max": 110,
+    "hi": "Bring your palms together at your chest.",
+    "w": 0.5
+   },
+   {
+    "f": "elbow_B",
+    "max": 110,
+    "hi": "Bring your palms together at your chest.",
+    "w": 0.5
+   }
+  ]
+ },
+ {
+  "key": "staff",
+  "id": "dandasana",
+  "cat": "seated",
+  "symmetric": true,
+  "camera": "side",
+  "hold": 30,
+  "names": {
+   "sa": "दण्डासन",
+   "iast": "Daṇḍāsana",
+   "en": "Staff pose"
+  },
+  "meaning": "daṇḍa — staff, rod.",
+  "form": [
+   "Sit with the legs straight out in front, feet together and flexed.",
+   "Place the palms on the floor beside the hips, fingers forward.",
+   "Press the hands down, lift the chest and sit tall with the back vertical."
+  ],
+  "benefit": "Strengthens the back muscles and teaches an upright seated posture.",
+  "care": "Sit on a folded blanket, and bend the knees slightly if the lower back rounds.",
+  "sideA": null,
+  "checks": [
+   {
+    "f": "torsoUp",
+    "max": 15,
+    "hi": "Sit up tall — bring your back toward vertical."
+   },
+   {
+    "f": "knee_A",
+    "min": 160,
+    "lo": "Straighten your {A} leg along the floor."
+   },
+   {
+    "f": "knee_B",
+    "min": 160,
+    "lo": "Straighten your {B} leg along the floor."
+   },
+   {
+    "f": "legSpread",
+    "max": 15,
+    "hi": "Bring your legs together.",
+    "w": 0.6
+   },
+   {
+    "f": "armUp_A",
+    "min": 140,
+    "lo": "Press your {A} palm down beside your hip.",
+    "w": 0.5
+   },
+   {
+    "f": "armUp_B",
+    "min": 140,
+    "lo": "Press your {B} palm down beside your hip.",
+    "w": 0.5
+   }
+  ]
+ },
+ {
+  "key": "cow-face",
+  "id": "gomukhasana",
+  "cat": "seated",
+  "symmetric": false,
+  "camera": "front",
+  "hold": 30,
+  "names": {
+   "sa": "गोमुखासन",
+   "iast": "Gomukhāsana",
+   "en": "Cow face"
+  },
+  "meaning": "go — cow; mukha — face: the stacked knees and crossed arms suggest a cow’s face.",
+  "form": [
+   "Sit and stack one knee over the other, feet beside the opposite hips.",
+   "Raise one arm, bend the elbow and drop the hand down the upper back.",
+   "Bend the other arm behind and up the back; clasp the fingers or hold a strap, and sit tall."
+  ],
+  "benefit": "Stretches the shoulders, the backs of the upper arms and the outer hips.",
+  "care": "Use a strap between the hands and sit on a blanket; ease off if the knees or shoulders feel pinched.",
+  "sideA": "arm with the elbow raised overhead",
+  "checks": [
+   {
+    "f": "shoulder_A",
+    "min": 140,
+    "lo": "Lift your top ({A}) elbow up beside your ear."
+   },
+   {
+    "f": "elbow_A",
+    "max": 70,
+    "hi": "Bend your top ({A}) elbow and drop the hand down your back."
+   },
+   {
+    "f": "elbow_B",
+    "max": 100,
+    "hi": "Bend your lower ({B}) elbow and slide the hand up your back.",
+    "w": 0.7
+   },
+   {
+    "f": "torsoUp",
+    "max": 15,
+    "hi": "Sit tall — lift through the crown of your head."
+   },
+   {
+    "f": "knee_A",
+    "max": 70,
+    "hi": "Fold your {A} leg in and stack your knees.",
+    "w": 0.6
+   },
+   {
+    "f": "knee_B",
+    "max": 70,
+    "hi": "Fold your {B} leg in and stack your knees.",
+    "w": 0.6
+   }
+  ]
+ },
+ {
+  "key": "hero",
+  "id": "virasana",
+  "cat": "kneeling",
+  "symmetric": true,
+  "camera": "side",
+  "hold": 45,
+  "names": {
+   "sa": "वीरासन",
+   "iast": "Vīrāsana",
+   "en": "Hero pose"
+  },
+  "meaning": "vīra — hero, warrior.",
+  "form": [
+   "Kneel with the knees together and the feet a little wider than the hips, tops of the feet down.",
+   "Sit between the heels, on a block if the hips don’t reach the floor.",
+   "Rest the hands on the thighs and lengthen the spine upward."
+  ],
+  "benefit": "Stretches the thighs, knees and ankles and gives an upright seat.",
+  "care": "Sit on a block or folded blanket, and come out if you feel any pain in the knees.",
+  "sideA": null,
+  "checks": [
+   {
+    "f": "knee_A",
+    "max": 45,
+    "hi": "Fold your {A} knee fully — sit back between your heels."
+   },
+   {
+    "f": "knee_B",
+    "max": 45,
+    "hi": "Fold your {B} knee fully — sit back between your heels."
+   },
+   {
+    "f": "thighUp_A",
+    "min": 70,
+    "max": 115,
+    "lo": "Let your {A} knee rest on the floor.",
+    "hi": "Sit your hips down between your heels."
+   },
+   {
+    "f": "thighUp_B",
+    "min": 70,
+    "max": 115,
+    "lo": "Let your {B} knee rest on the floor.",
+    "hi": "Sit your hips down between your heels."
+   },
+   {
+    "f": "torsoUp",
+    "max": 15,
+    "hi": "Sit up tall."
+   }
+  ]
+ },
+ {
+  "key": "bharadvaja's-twist",
+  "id": "bharadvajasana",
+  "cat": "seated",
+  "symmetric": false,
+  "camera": "front",
+  "hold": 30,
+  "names": {
+   "sa": "भरद्वाजासन",
+   "iast": "Bharadvājāsana",
+   "en": "Bharadvaja’s twist"
+  },
+  "meaning": "Named after the sage Bharadvāja, father of Droṇa.",
+  "form": [
+   "Sit with both knees bent and swing the feet to one side, beside the hip.",
+   "Inhale and lengthen the spine.",
+   "Exhale and turn the chest away from the feet, one hand on the floor behind you and the other on the opposite knee."
+  ],
+  "benefit": "Gently mobilises the spine and stretches the shoulders and chest.",
+  "care": "Lengthen before you turn and keep the twist gentle, especially with back trouble or in pregnancy.",
+  "sideA": "side you turn toward (that hand goes behind you)",
+  "checks": [
+   {
+    "f": "torsoUp",
+    "max": 20,
+    "hi": "Sit tall — lengthen your spine before you turn."
+   },
+   {
+    "f": "knee_A",
+    "max": 75,
+    "hi": "Fold your {A} knee and bring your feet beside your {B} hip."
+   },
+   {
+    "f": "knee_B",
+    "max": 75,
+    "hi": "Fold your {B} knee and bring your feet beside your {B} hip."
+   },
+   {
+    "f": "armUp_A",
+    "min": 130,
+    "lo": "Place your {A} hand on the floor behind you.",
+    "w": 0.7
+   },
+   {
+    "f": "elbow_A",
+    "min": 140,
+    "lo": "Straighten your back ({A}) arm and lift your chest.",
+    "w": 0.5
+   },
+   {
+    "f": "hipLift",
+    "max": 0.4,
+    "hi": "Sit down on the mat.",
+    "w": 0.5
+   }
+  ],
+  "doubt": "No pose.js feature measures spinal rotation, so the checks only confirm the seated set-up (legs folded to one side, hand behind), not the twist itself."
+ },
+ {
+  "key": "half-lord-of-the-fishes",
+  "id": "ardhamatsyendrasana",
+  "cat": "seated",
+  "symmetric": false,
+  "camera": "front",
+  "hold": 30,
+  "names": {
+   "sa": "अर्धमत्स्येन्द्रासन",
+   "iast": "Ardha Matsyendrāsana",
+   "en": "Half lord of the fishes"
+  },
+  "meaning": "ardha — half; Matsyendra — lord of the fishes, the yogi Matsyendranātha.",
+  "form": [
+   "Sit, fold one leg in with the heel beside the opposite hip, and step the other foot over the bent knee.",
+   "Lengthen the spine and place one hand on the floor behind you.",
+   "Turn toward the raised knee, hugging it with the other arm or hooking the elbow outside it."
+  ],
+  "benefit": "Mobilises the spine and stretches the shoulders and outer hip.",
+  "care": "Keep both sitting bones grounded and twist gently, especially with back trouble or in pregnancy.",
+  "sideA": "raised knee (you turn toward it; that hand goes behind you)",
+  "checks": [
+   {
+    "f": "knee_A",
+    "max": 90,
+    "hi": "Bend your {A} knee and plant the foot outside your other knee."
+   },
+   {
+    "f": "thighUp_A",
+    "max": 75,
+    "hi": "Draw your {A} knee up toward your chest.",
+    "w": 0.7
+   },
+   {
+    "f": "knee_B",
+    "max": 70,
+    "hi": "Fold your {B} leg in, heel beside your {A} hip.",
+    "w": 0.7
+   },
+   {
+    "f": "torsoUp",
+    "max": 20,
+    "hi": "Sit tall — lengthen up before you turn."
+   },
+   {
+    "f": "armUp_A",
+    "min": 130,
+    "lo": "Place your {A} hand on the floor behind you.",
+    "w": 0.7
+   }
+  ],
+  "doubt": "No pose.js feature measures spinal rotation, so the checks confirm the leg and arm set-up, not the twist itself."
+ },
+ {
+  "key": "wide-angle-seated-forward-bend",
+  "id": "upavisthakonasana",
+  "cat": "seated",
+  "symmetric": true,
+  "camera": "front",
+  "hold": 30,
+  "names": {
+   "sa": "उपविष्टकोणासन",
+   "iast": "Upaviṣṭha Koṇāsana",
+   "en": "Wide-angle seated forward bend"
+  },
+  "meaning": "upaviṣṭha — seated; koṇa — angle.",
+  "form": [
+   "Sit with the legs spread wide, kneecaps and toes pointing up.",
+   "Place the hands on the floor in front of you and lengthen the spine.",
+   "Hinge forward from the hips, walking the hands out and keeping the back long."
+  ],
+  "benefit": "Stretches the inner thighs and hamstrings.",
+  "care": "Sit on a blanket and stay more upright if the back rounds; keep the knees from rolling in.",
+  "sideA": null,
+  "checks": [
+   {
+    "f": "legSpread",
+    "min": 70,
+    "lo": "Open your legs wider apart."
+   },
+   {
+    "f": "knee_A",
+    "min": 155,
+    "lo": "Straighten your {A} leg, kneecap pointing up."
+   },
+   {
+    "f": "knee_B",
+    "min": 155,
+    "lo": "Straighten your {B} leg, kneecap pointing up."
+   },
+   {
+    "f": "torsoUp",
+    "min": 30,
+    "lo": "Hinge forward from your hips, keeping your back long."
+   },
+   {
+    "f": "hipLift",
+    "max": 0.4,
+    "hi": "Sit down on the mat.",
+    "w": 0.5
+   }
+  ]
+ },
+ {
+  "key": "head-to-knee",
+  "id": "janusirsasana",
+  "cat": "seated",
+  "symmetric": false,
+  "camera": "side",
+  "hold": 30,
+  "names": {
+   "sa": "जानुशीर्षासन",
+   "iast": "Jānu Śīrṣāsana",
+   "en": "Head-to-knee forward bend"
+  },
+  "meaning": "jānu — knee; śīrṣa — head.",
+  "form": [
+   "Sit with one leg straight and bend the other knee, sole against the inner thigh.",
+   "Turn the chest to face the straight leg and lengthen the spine.",
+   "Fold forward over the straight leg, holding the foot, shin or a strap."
+  ],
+  "benefit": "Stretches the back of the straight leg and the lower back.",
+  "care": "Use a strap and keep the spine long rather than pulling the head down; soften the straight knee if the back of it strains.",
+  "sideA": "straight leg",
+  "checks": [
+   {
+    "f": "knee_A",
+    "min": 155,
+    "lo": "Straighten your {A} leg."
+   },
+   {
+    "f": "knee_B",
+    "max": 70,
+    "hi": "Bend your {B} knee and draw the foot to your inner thigh."
+   },
+   {
+    "f": "torsoUp",
+    "min": 35,
+    "lo": "Fold forward over your {A} leg."
+   },
+   {
+    "f": "hip_A",
+    "max": 75,
+    "hi": "Hinge forward from your hips, chest toward the knee.",
+    "w": 0.7
+   },
+   {
+    "f": "thighUp_B",
+    "min": 65,
+    "lo": "Let your {B} knee drop out to the side.",
+    "w": 0.5
+   }
+  ]
+ },
+ {
+  "key": "seated-forward-bend",
+  "id": "pascimottanasana",
+  "cat": "seated",
+  "symmetric": true,
+  "camera": "side",
+  "hold": 30,
+  "names": {
+   "sa": "पश्चिमोत्तानासन",
+   "iast": "Paścimottānāsana",
+   "en": "Seated forward bend"
+  },
+  "meaning": "paścima — west, the back of the body; uttāna — an intense stretch.",
+  "form": [
+   "Sit in Staff pose, legs straight and together.",
+   "Inhale and lengthen the spine.",
+   "Exhale and fold forward from the hips, holding the feet, shins or a strap."
+  ],
+  "benefit": "Stretches the whole back of the body, from the heels to the neck.",
+  "care": "Bend the knees or use a strap rather than rounding hard, and fold gently if you have back trouble.",
+  "sideA": null,
+  "checks": [
+   {
+    "f": "knee_A",
+    "min": 155,
+    "lo": "Straighten your {A} leg."
+   },
+   {
+    "f": "knee_B",
+    "min": 155,
+    "lo": "Straighten your {B} leg."
+   },
+   {
+    "f": "torsoUp",
+    "min": 45,
+    "lo": "Fold further forward from your hips."
+   },
+   {
+    "f": "hip_A",
+    "max": 70,
+    "hi": "Hinge more from your hips — lead with your chest.",
+    "w": 0.7
+   },
+   {
+    "f": "hip_B",
+    "max": 70,
+    "hi": "Hinge more from your hips — lead with your chest.",
+    "w": 0.7
+   },
+   {
+    "f": "legSpread",
+    "max": 20,
+    "hi": "Bring your legs together.",
+    "w": 0.5
+   }
+  ]
+ },
+ {
+  "key": "crane-crow",
+  "id": "bakasana",
+  "cat": "arm-support",
+  "symmetric": true,
+  "camera": "side",
+  "hold": 10,
+  "names": {
+   "sa": "बकासन",
+   "iast": "Bakāsana",
+   "en": "Crane (crow)"
+  },
+  "meaning": "baka — crane; the bent-arm version is often called Kākāsana, kāka — crow.",
+  "form": [
+   "Squat with the hands shoulder-width apart on the floor, fingers spread.",
+   "Place the knees high on the backs of the upper arms, close to the armpits.",
+   "Lean forward, lift the feet and balance, drawing the heels toward the buttocks."
+  ],
+  "benefit": "Strengthens the arms, wrists and core and trains balance.",
+  "care": "Put a cushion in front of your face, warm up the wrists, and skip it with a wrist injury.",
+  "sideA": null,
+  "checks": [
+   {
+    "f": "torsoUp",
+    "min": 45,
+    "max": 110,
+    "lo": "Lean further forward over your hands.",
+    "hi": "Lift your chest a little — look forward."
+   },
+   {
+    "f": "knee_A",
+    "max": 75,
+    "hi": "Draw your {A} heel up toward your buttock."
+   },
+   {
+    "f": "knee_B",
+    "max": 75,
+    "hi": "Draw your {B} heel up toward your buttock."
+   },
+   {
+    "f": "armUp_A",
+    "min": 145,
+    "lo": "Stack your {A} shoulder over your wrist."
+   },
+   {
+    "f": "armUp_B",
+    "min": 145,
+    "lo": "Stack your {B} shoulder over your wrist."
+   }
+  ]
+ },
+ {
+  "key": "balancing-table",
+  "id": "dandayamanabharmanasana",
+  "cat": "kneeling",
+  "symmetric": false,
+  "camera": "side",
+  "hold": 20,
+  "names": {
+   "sa": "दण्डायमान भर्मनासन",
+   "iast": "Daṇḍāyamāna Bharmanāsana",
+   "en": "Balancing table (bird-dog)"
+  },
+  "meaning": "A modern name: daṇḍāyamāna — held like a staff; bharmana — the table of hands and knees.",
+  "form": [
+   "Come onto hands and knees, wrists under shoulders and knees under hips.",
+   "Reach one leg straight back at hip height, toes pointing down.",
+   "Reach the opposite arm forward at shoulder height, keeping the back flat and the hips level."
+  ],
+  "benefit": "Strengthens the back, buttocks and core and trains balance.",
+  "care": "Pad the knees, and lift the arm and leg only as high as you can keep the lower back from sagging.",
+  "sideA": "lifted leg (the opposite arm reaches forward)",
+  "checks": [
+   {
+    "f": "knee_A",
+    "min": 155,
+    "lo": "Straighten your lifted ({A}) leg."
+   },
+   {
+    "f": "thighUp_A",
+    "min": 65,
+    "max": 110,
+    "lo": "Lower your {A} leg to hip height.",
+    "hi": "Lift your {A} leg to hip height."
+   },
+   {
+    "f": "armUp_B",
+    "min": 60,
+    "max": 115,
+    "lo": "Lower your {B} arm to shoulder height.",
+    "hi": "Lift your {B} arm to shoulder height."
+   },
+   {
+    "f": "knee_B",
+    "max": 115,
+    "hi": "Keep your {B} knee on the mat under your hip."
+   },
+   {
+    "f": "torsoUp",
+    "min": 70,
+    "max": 105,
+    "lo": "Keep your back level with the floor.",
+    "hi": "Keep your back level with the floor."
+   },
+   {
+    "f": "elbow_B",
+    "min": 150,
+    "lo": "Straighten your reaching ({B}) arm.",
+    "w": 0.5
+   }
+  ],
+  "doubt": "Daṇḍāyamāna Bharmanāsana is a modern studio name with no classical source; “bharmana” as “table” is a loose gloss and its Devanāgarī spelling (भर्मनासन) is my guess. Consider showing only the English name."
+ },
+ {
+  "key": "side-plank",
+  "id": "vasisthasana",
+  "cat": "arm-support",
+  "symmetric": false,
+  "camera": "front",
+  "hold": 15,
+  "names": {
+   "sa": "वसिष्ठासन",
+   "iast": "Vasiṣṭhāsana",
+   "en": "Side plank"
+  },
+  "meaning": "Named after the sage Vasiṣṭha.",
+  "form": [
+   "From plank, shift onto one hand and roll onto the outer edge of that foot, stacking the feet.",
+   "Press the floor away and lift the hips so the body forms one straight line.",
+   "Stretch the top arm straight up toward the ceiling."
+  ],
+  "benefit": "Strengthens the arms, wrists and the sides of the trunk, and trains balance.",
+  "care": "Lower the bottom knee to the mat to make it lighter, and skip it with a wrist or shoulder injury.",
+  "sideA": "supporting (lower) arm",
+  "checks": [
+   {
+    "f": "elbow_A",
+    "min": 155,
+    "lo": "Straighten your supporting ({A}) arm."
+   },
+   {
+    "f": "armUp_A",
+    "min": 150,
+    "lo": "Stack your {A} shoulder over your wrist.",
+    "w": 0.7
+   },
+   {
+    "f": "armUp_B",
+    "max": 35,
+    "hi": "Reach your top ({B}) arm straight up."
+   },
+   {
+    "f": "hip_A",
+    "min": 155,
+    "lo": "Lift your hips into one straight line."
+   },
+   {
+    "f": "hip_B",
+    "min": 155,
+    "lo": "Lift your hips into one straight line."
+   },
+   {
+    "f": "torsoUp",
+    "min": 50,
+    "max": 95,
+    "lo": "Lift your hips into one line with your shoulders.",
+    "hi": "Lower your hips into one line with your shoulders.",
+    "w": 0.7
+   }
+  ]
+ },
+ {
+  "key": "shoulder-stand",
+  "id": "salambasarvangasana",
+  "cat": "inversion",
+  "symmetric": true,
+  "camera": "side",
+  "hold": 30,
+  "names": {
+   "sa": "सालम्बसर्वाङ्गासन",
+   "iast": "Sālamba Sarvāṅgāsana",
+   "en": "Supported shoulder stand"
+  },
+  "meaning": "sālamba — supported; sarva — all; aṅga — limb: the whole body.",
+  "form": [
+   "Lie on your back with folded blankets under the shoulders and the head on the mat.",
+   "Swing the legs up and support the back with the hands, elbows shoulder-width apart.",
+   "Lift the hips over the shoulders and straighten the legs up toward the ceiling."
+  ],
+  "benefit": "Strengthens the shoulders, back and core.",
+  "care": "Use blankets under the shoulders to protect the neck, never turn the head, and skip it with neck problems, high blood pressure or eye-pressure conditions.",
+  "sideA": null,
+  "checks": [
+   {
+    "f": "torsoUp",
+    "min": 140,
+    "lo": "Lift your hips up over your shoulders."
+   },
+   {
+    "f": "hip_A",
+    "min": 150,
+    "lo": "Lift your legs up in line with your torso."
+   },
+   {
+    "f": "hip_B",
+    "min": 150,
+    "lo": "Lift your legs up in line with your torso."
+   },
+   {
+    "f": "knee_A",
+    "min": 160,
+    "lo": "Straighten your {A} leg toward the ceiling."
+   },
+   {
+    "f": "knee_B",
+    "min": 160,
+    "lo": "Straighten your {B} leg toward the ceiling."
+   },
+   {
+    "f": "hipLift",
+    "max": -0.8,
+    "hi": "Reach your feet up toward the ceiling.",
+    "w": 0.7
+   }
+  ]
+ },
+ {
+  "key": "plow",
+  "id": "halasana",
+  "cat": "inversion",
+  "symmetric": true,
+  "camera": "side",
+  "hold": 30,
+  "names": {
+   "sa": "हलासन",
+   "iast": "Halāsana",
+   "en": "Plough"
+  },
+  "meaning": "hala — plough.",
+  "form": [
+   "From shoulder stand (blankets under the shoulders), support the back with the hands.",
+   "Lower the straight legs over the head and rest the toes on the floor behind you.",
+   "Keep the hips lifted over the shoulders; stretch the arms along the floor or keep the back supported."
+  ],
+  "benefit": "Stretches the backs of the legs, the spine and the shoulders.",
+  "care": "Rest the feet on a chair if they don’t reach the floor, keep the neck still, and skip it with neck problems.",
+  "sideA": null,
+  "checks": [
+   {
+    "f": "torsoUp",
+    "min": 135,
+    "lo": "Lift your hips up over your shoulders."
+   },
+   {
+    "f": "hip_A",
+    "max": 80,
+    "hi": "Lower your feet over your head toward the floor."
+   },
+   {
+    "f": "hip_B",
+    "max": 80,
+    "hi": "Lower your feet over your head toward the floor."
+   },
+   {
+    "f": "knee_A",
+    "min": 150,
+    "lo": "Straighten your {A} leg.",
+    "w": 0.8
+   },
+   {
+    "f": "knee_B",
+    "min": 150,
+    "lo": "Straighten your {B} leg.",
+    "w": 0.8
+   },
+   {
+    "f": "hipLift",
+    "min": 0.4,
+    "lo": "Rest your toes on the floor behind your head.",
+    "w": 0.6
+   }
+  ]
+ },
+ {
+  "key": "corpse",
+  "id": "savasana",
+  "cat": "supine",
+  "symmetric": true,
+  "camera": "side",
+  "hold": 60,
+  "names": {
+   "sa": "शवासन",
+   "iast": "Śavāsana",
+   "en": "Corpse pose"
+  },
+  "meaning": "śava — corpse; also called Mṛtāsana.",
+  "form": [
+   "Lie on your back, legs long and slightly apart, feet falling open.",
+   "Rest the arms a little away from the body, palms up.",
+   "Close the eyes and let the whole body grow heavy and still."
+  ],
+  "benefit": "A time to rest and let the effects of practice settle.",
+  "care": "Place a cushion under the knees if the lower back aches, and a folded blanket under the head if the chin tips up.",
+  "sideA": null,
+  "checks": [
+   {
+    "f": "torsoUp",
+    "min": 75,
+    "max": 105,
+    "lo": "Lie down flat on your back.",
+    "hi": "Lie down flat on your back."
+   },
+   {
+    "f": "knee_A",
+    "min": 160,
+    "lo": "Let your {A} leg lie long.",
+    "w": 0.7
+   },
+   {
+    "f": "knee_B",
+    "min": 160,
+    "lo": "Let your {B} leg lie long.",
+    "w": 0.7
+   },
+   {
+    "f": "hipLift",
+    "min": -0.3,
+    "max": 0.3,
+    "lo": "Let your legs rest on the floor.",
+    "hi": "Let your hips rest on the floor."
+   },
+   {
+    "f": "shoulder_A",
+    "max": 60,
+    "hi": "Let your {A} arm rest beside your body.",
+    "w": 0.5
+   },
+   {
+    "f": "shoulder_B",
+    "max": 60,
+    "hi": "Let your {B} arm rest beside your body.",
+    "w": 0.5
+   }
+  ]
+ },
+ {
+  "key": "fish",
+  "id": "matsyasana",
+  "cat": "supine",
+  "symmetric": true,
+  "camera": "side",
+  "hold": 20,
+  "names": {
+   "sa": "मत्स्यासन",
+   "iast": "Matsyāsana",
+   "en": "Fish"
+  },
+  "meaning": "matsya — fish; in the classical form the legs are crossed in lotus.",
+  "form": [
+   "Lie on your back, legs straight, and slide the hands, palms down, under the hips.",
+   "Press into the forearms and elbows and lift the chest, arching the upper back.",
+   "Lower the crown of the head lightly to the floor, keeping most of the weight in the forearms."
+  ],
+  "benefit": "Opens the chest and the fronts of the neck and shoulders; a counterpose to shoulder stand.",
+  "care": "Keep the weight in the forearms rather than the head, and lie over a bolster instead if the neck is sensitive.",
+  "sideA": null,
+  "checks": [
+   {
+    "f": "torsoUp",
+    "min": 45,
+    "max": 85,
+    "lo": "Lean back a little more toward the floor.",
+    "hi": "Press into your forearms and lift your chest."
+   },
+   {
+    "f": "elbow_A",
+    "max": 120,
+    "hi": "Bend your {A} elbow and press the forearm into the mat.",
+    "w": 0.6
+   },
+   {
+    "f": "elbow_B",
+    "max": 120,
+    "hi": "Bend your {B} elbow and press the forearm into the mat.",
+    "w": 0.6
+   },
+   {
+    "f": "knee_A",
+    "min": 155,
+    "lo": "Stretch your {A} leg long on the mat.",
+    "w": 0.6
+   },
+   {
+    "f": "knee_B",
+    "min": 155,
+    "lo": "Stretch your {B} leg long on the mat.",
+    "w": 0.6
+   },
+   {
+    "f": "hipLift",
+    "min": -0.3,
+    "max": 0.35,
+    "lo": "Rest your legs on the mat.",
+    "hi": "Keep your hips on the mat.",
+    "w": 0.7
+   }
+  ],
+  "doubt": "Light on Yoga’s Matsyāsana is done with the legs in lotus; I wrote the common legs-straight version — check which one the dataset images show (the knee checks would fail for lotus)."
+ },
+ {
+  "key": "happy-baby",
+  "id": "anandabalasana",
+  "cat": "supine",
+  "symmetric": true,
+  "camera": "side",
+  "hold": 30,
+  "names": {
+   "sa": "आनन्दबालासन",
+   "iast": "Ānanda Bālāsana",
+   "en": "Happy baby"
+  },
+  "meaning": "ānanda — bliss, joy; bāla — child.",
+  "form": [
+   "Lie on your back and draw the knees toward the chest.",
+   "Open the knees wider than the torso and bring them toward the armpits.",
+   "Hold the outer edges of the feet, ankles over the knees and soles to the ceiling, and let the lower back settle."
+  ],
+  "benefit": "Gently opens the hips and groins and releases the lower back.",
+  "care": "Hold the backs of the thighs or use a strap if the feet are out of reach, and keep the head on the floor.",
+  "sideA": null,
+  "checks": [
+   {
+    "f": "shinUp_A",
+    "max": 35,
+    "hi": "Stack your {A} ankle over your knee, sole to the ceiling."
+   },
+   {
+    "f": "shinUp_B",
+    "max": 35,
+    "hi": "Stack your {B} ankle over your knee, sole to the ceiling."
+   },
+   {
+    "f": "hip_A",
+    "max": 70,
+    "hi": "Draw your {A} knee down toward your armpit.",
+    "w": 0.7
+   },
+   {
+    "f": "hip_B",
+    "max": 70,
+    "hi": "Draw your {B} knee down toward your armpit.",
+    "w": 0.7
+   },
+   {
+    "f": "torsoUp",
+    "min": 70,
+    "max": 110,
+    "lo": "Rest your back and head on the mat.",
+    "hi": "Rest your back and head on the mat."
+   }
+  ]
+ },
+ {
+  "key": "reclining-hand-to-big-toe",
+  "id": "suptapadangusthasana",
+  "cat": "supine",
+  "symmetric": false,
+  "camera": "side",
+  "hold": 30,
+  "names": {
+   "sa": "सुप्तपादाङ्गुष्ठासन",
+   "iast": "Supta Pādāṅguṣṭhāsana",
+   "en": "Reclining hand-to-big-toe"
+  },
+  "meaning": "supta — lying down; pāda — foot; aṅguṣṭha — big toe.",
+  "form": [
+   "Lie on your back with both legs long.",
+   "Draw one knee in, hook the big toe with the first two fingers (or loop a strap around the foot) and straighten the leg up.",
+   "Keep the other leg long and heavy on the floor and both shoulders down."
+  ],
+  "benefit": "Stretches the hamstrings and calf of the lifted leg.",
+  "care": "Use a strap rather than lifting the head and shoulders, and keep the lower leg pressing down.",
+  "sideA": "lifted leg",
+  "checks": [
+   {
+    "f": "knee_A",
+    "min": 155,
+    "lo": "Straighten your lifted ({A}) leg."
+   },
+   {
+    "f": "knee_B",
+    "min": 160,
+    "lo": "Stretch your {B} leg long on the floor."
+   },
+   {
+    "f": "hip_A",
+    "max": 110,
+    "hi": "Draw your {A} leg closer toward you."
+   },
+   {
+    "f": "hip_B",
+    "min": 155,
+    "lo": "Keep your {B} leg long on the floor.",
+    "w": 0.7
+   },
+   {
+    "f": "footLift_A",
+    "min": 1,
+    "lo": "Lift your {A} leg higher toward the ceiling."
+   },
+   {
+    "f": "torsoUp",
+    "min": 70,
+    "max": 110,
+    "lo": "Rest your head and shoulders on the mat.",
+    "hi": "Rest your hips on the mat."
+   }
+  ]
+ },
+ {
+  "key": "wind-relieving",
+  "id": "pavanamuktasana",
+  "cat": "supine",
+  "symmetric": true,
+  "camera": "side",
+  "hold": 30,
+  "names": {
+   "sa": "पवनमुक्तासन",
+   "iast": "Pavanamuktāsana",
+   "en": "Wind-relieving pose"
+  },
+  "meaning": "pavana — wind, air; mukta — released.",
+  "form": [
+   "Lie on your back and draw both knees into the chest.",
+   "Wrap the arms around the shins, holding the elbows or hands.",
+   "Keep the back of the head and the lower back heavy on the floor, or lift the forehead toward the knees."
+  ],
+  "benefit": "Gently releases the lower back and hips.",
+  "care": "Hold behind the thighs instead of the shins if the knees are sensitive, and keep the neck relaxed.",
+  "sideA": null,
+  "checks": [
+   {
+    "f": "hip_A",
+    "max": 60,
+    "hi": "Hug your {A} knee closer to your chest."
+   },
+   {
+    "f": "hip_B",
+    "max": 60,
+    "hi": "Hug your {B} knee closer to your chest."
+   },
+   {
+    "f": "knee_A",
+    "max": 70,
+    "hi": "Bend your {A} knee and fold it in.",
+    "w": 0.7
+   },
+   {
+    "f": "knee_B",
+    "max": 70,
+    "hi": "Bend your {B} knee and fold it in.",
+    "w": 0.7
+   },
+   {
+    "f": "torsoUp",
+    "min": 60,
+    "max": 115,
+    "lo": "Rest your back on the mat.",
+    "hi": "Rest your back on the mat."
+   }
+  ]
+ },
+ {
+  "key": "reclining-cobbler",
+  "id": "suptabaddhakonasana",
+  "cat": "supine",
+  "symmetric": true,
+  "camera": "side",
+  "hold": 60,
+  "names": {
+   "sa": "सुप्तबद्धकोणासन",
+   "iast": "Supta Baddha Koṇāsana",
+   "en": "Reclining bound angle"
+  },
+  "meaning": "supta — lying down; baddha — bound; koṇa — angle.",
+  "form": [
+   "Sit in Bound angle, soles together, then lower the back to the mat or a bolster.",
+   "Let the knees fall open, supported by blocks or cushions if needed.",
+   "Rest the arms out to the sides, palms up, and breathe softly."
+  ],
+  "benefit": "Opens the hips and chest in a restful position.",
+  "care": "Support the thighs with cushions if the groins or knees strain, and lie on a bolster if the lower back pinches.",
+  "sideA": null,
+  "checks": [
+   {
+    "f": "torsoUp",
+    "min": 65,
+    "max": 110,
+    "lo": "Lie back on the mat or a bolster.",
+    "hi": "Rest your hips on the mat."
+   },
+   {
+    "f": "knee_A",
+    "max": 70,
+    "hi": "Draw your {A} heel closer to your pelvis.",
+    "w": 0.8
+   },
+   {
+    "f": "knee_B",
+    "max": 70,
+    "hi": "Draw your {B} heel closer to your pelvis.",
+    "w": 0.8
+   },
+   {
+    "f": "thighUp_A",
+    "min": 55,
+    "lo": "Let your {A} knee fall open toward the floor."
+   },
+   {
+    "f": "thighUp_B",
+    "min": 55,
+    "lo": "Let your {B} knee fall open toward the floor."
+   }
+  ]
+ },
+ {
+  "key": "supine-twist",
+  "id": "suptamatsyendrasana",
+  "cat": "supine",
+  "symmetric": false,
+  "camera": "side",
+  "hold": 30,
+  "names": {
+   "sa": "सुप्तमत्स्येन्द्रासन",
+   "iast": "Supta Matsyendrāsana",
+   "en": "Supine twist"
+  },
+  "meaning": "supta — lying down; Matsyendra — lord of the fishes; the classical lying twist is Jaṭhara Parivartanāsana, “turning the belly”.",
+  "form": [
+   "Lie on your back, draw one knee into the chest and keep the other leg long.",
+   "Guide the bent knee across the body toward the floor with the opposite hand.",
+   "Stretch the other arm out at shoulder height and, if the neck is comfortable, turn the head toward that hand."
+  ],
+  "benefit": "Gently mobilises the spine and stretches the outer hip and chest.",
+  "care": "Keep both shoulders heavy, rest the knee on a cushion if it doesn’t reach the floor, and twist gently with back trouble or in pregnancy.",
+  "sideA": "bent leg that crosses over (its arm stretches out to the side)",
+  "checks": [
+   {
+    "f": "knee_A",
+    "max": 120,
+    "hi": "Bend your {A} knee."
+   },
+   {
+    "f": "knee_B",
+    "min": 150,
+    "lo": "Stretch your {B} leg long on the mat.",
+    "w": 0.7
+   },
+   {
+    "f": "thighUp_A",
+    "min": 55,
+    "lo": "Let your {A} knee fall across your body toward the floor."
+   },
+   {
+    "f": "hip_A",
+    "max": 120,
+    "hi": "Draw your {A} knee up toward hip height.",
+    "w": 0.6
+   },
+   {
+    "f": "shoulder_A",
+    "min": 60,
+    "lo": "Stretch your {A} arm out to the side at shoulder height.",
+    "w": 0.6
+   },
+   {
+    "f": "torsoUp",
+    "min": 70,
+    "max": 110,
+    "lo": "Rest your back and shoulders on the mat.",
+    "hi": "Rest your back and shoulders on the mat."
+   }
+  ],
+  "doubt": "Supta Matsyendrāsana is a modern studio name; the classical (Light on Yoga) lying twist is Jaṭhara Parivartanāsana, done with straight legs. I wrote the one-knee-across version — check the dataset images (both-knees-bent is also common). Rotation itself is not measured."
+ },
+ {
+  "key": "reclining-hero",
+  "id": "suptavirasana",
+  "cat": "supine",
+  "symmetric": true,
+  "camera": "side",
+  "hold": 30,
+  "names": {
+   "sa": "सुप्तवीरासन",
+   "iast": "Supta Vīrāsana",
+   "en": "Reclining hero"
+  },
+  "meaning": "supta — lying down; vīra — hero.",
+  "form": [
+   "Sit in Hero pose, between the heels.",
+   "Lower back onto the hands, then the forearms, and if comfortable all the way to the floor or a bolster.",
+   "Keep the knees on the floor and close together; rest the arms overhead or beside you."
+  ],
+  "benefit": "Stretches the thighs, the fronts of the hips and the ankles.",
+  "care": "Lie back on a bolster, and stop if you feel any strain in the knees or lower back.",
+  "sideA": null,
+  "checks": [
+   {
+    "f": "knee_A",
+    "max": 45,
+    "hi": "Fold your {A} knee fully — heel beside your hip."
+   },
+   {
+    "f": "knee_B",
+    "max": 45,
+    "hi": "Fold your {B} knee fully — heel beside your hip."
+   },
+   {
+    "f": "thighUp_A",
+    "min": 70,
+    "lo": "Let your {A} knee rest on the floor."
+   },
+   {
+    "f": "thighUp_B",
+    "min": 70,
+    "lo": "Let your {B} knee rest on the floor."
+   },
+   {
+    "f": "torsoUp",
+    "min": 55,
+    "lo": "Lean back further toward the floor or a bolster."
+   }
+  ]
+ },
+ {
+  "key": "frog",
+  "id": "bhekasana",
+  "cat": "prone",
+  "symmetric": true,
+  "camera": "side",
+  "hold": 20,
+  "names": {
+   "sa": "भेकासन",
+   "iast": "Bhekāsana",
+   "en": "Frog pose"
+  },
+  "meaning": "bheka — frog; also called Maṇḍūkāsana (maṇḍūka — frog).",
+  "form": [
+   "Lie on your front and bend both knees, heels toward the hips.",
+   "Reach back and place the palms on the tops of the feet, fingers pointing forward, elbows lifting.",
+   "Lift the chest and press the feet down beside the hips."
+  ],
+  "benefit": "Stretches the fronts of the thighs, the ankles and the shoulders, and strengthens the back.",
+  "care": "Start with one leg at a time (Ardha Bhekāsana), and ease off if the knees feel strain.",
+  "sideA": null,
+  "checks": [
+   {
+    "f": "knee_A",
+    "max": 60,
+    "hi": "Bend your {A} knee more — press the heel toward your hip."
+   },
+   {
+    "f": "knee_B",
+    "max": 60,
+    "hi": "Bend your {B} knee more — press the heel toward your hip."
+   },
+   {
+    "f": "torsoUp",
+    "min": 45,
+    "max": 85,
+    "lo": "Lower your chest a little — keep your belly on the mat.",
+    "hi": "Lift your chest off the mat."
+   },
+   {
+    "f": "elbow_A",
+    "max": 130,
+    "hi": "Bend your {A} elbow and press the foot down.",
+    "w": 0.6
+   },
+   {
+    "f": "elbow_B",
+    "max": 130,
+    "hi": "Bend your {B} elbow and press the foot down.",
+    "w": 0.6
+   }
+  ],
+  "doubt": "Light on Yoga’s Bhekāsana is the prone pose described; but in many Indian and studio classes “frog” means Maṇḍūkāsana, a kneeling/seated pose with knees wide and fists in the belly, or the yin wide-knee frog — check the dataset images."
+ },
+ {
+  "key": "downward-facing-frog",
+  "id": "adhomukhamandukasana",
+  "cat": "prone",
+  "symmetric": true,
+  "camera": "side",
+  "hold": 45,
+  "names": {
+   "sa": "अधोमुखमण्डूकासन",
+   "iast": "Adho Mukha Maṇḍūkāsana",
+   "en": "Downward-facing frog"
+  },
+  "meaning": "adho mukha — face down; maṇḍūka — frog.",
+  "form": [
+   "From hands and knees, slide the knees wide apart, in line with the hips.",
+   "Turn the feet out so the shins are parallel, ankles in line with the knees.",
+   "Lower onto the forearms and ease the hips back only as far as is comfortable."
+  ],
+  "benefit": "A deep, quiet stretch for the inner thighs and groins.",
+  "care": "Pad the knees, keep the stretch moderate, and come out slowly and carefully.",
+  "sideA": null,
+  "checks": [
+   {
+    "f": "legSpread",
+    "min": 80,
+    "lo": "Widen your knees a little more."
+   },
+   {
+    "f": "knee_A",
+    "min": 60,
+    "max": 120,
+    "lo": "Slide your {A} foot out, in line with your knee.",
+    "hi": "Bend your {A} knee to about a right angle."
+   },
+   {
+    "f": "knee_B",
+    "min": 60,
+    "max": 120,
+    "lo": "Slide your {B} foot out, in line with your knee.",
+    "hi": "Bend your {B} knee to about a right angle."
+   },
+   {
+    "f": "torsoUp",
+    "min": 65,
+    "max": 110,
+    "lo": "Lower onto your forearms, back long.",
+    "hi": "Lift your chest a little — keep your back long."
+   },
+   {
+    "f": "elbow_A",
+    "max": 120,
+    "hi": "Rest your {A} forearm on the mat.",
+    "w": 0.6
+   },
+   {
+    "f": "elbow_B",
+    "max": 120,
+    "hi": "Rest your {B} forearm on the mat.",
+    "w": 0.6
+   }
+  ],
+  "doubt": "A modern (yin/studio) name, not in Light on Yoga; I took it as the wide-knee frog on the forearms — some sources show it on the hands with the hips higher."
+ },
+ {
+  "key": "locust",
+  "id": "salabhasana",
+  "cat": "prone",
+  "symmetric": true,
+  "camera": "side",
+  "hold": 15,
+  "names": {
+   "sa": "शलभासन",
+   "iast": "Śalabhāsana",
+   "en": "Locust"
+  },
+  "meaning": "śalabha — locust.",
+  "form": [
+   "Lie on your front, legs together, arms by your sides.",
+   "Exhale and lift the head, chest and legs off the mat together.",
+   "Keep the legs straight and reach the arms back toward the feet."
+  ],
+  "benefit": "Strengthens the back, buttocks and the backs of the legs.",
+  "care": "Lift only as high as the lower back is comfortable, keep the neck long, and lift one leg at a time to make it lighter.",
+  "sideA": null,
+  "checks": [
+   {
+    "f": "knee_A",
+    "min": 155,
+    "lo": "Straighten your {A} leg."
+   },
+   {
+    "f": "knee_B",
+    "min": 155,
+    "lo": "Straighten your {B} leg."
+   },
+   {
+    "f": "thighUp_A",
+    "max": 85,
+    "hi": "Lift your {A} leg off the mat."
+   },
+   {
+    "f": "thighUp_B",
+    "max": 85,
+    "hi": "Lift your {B} leg off the mat."
+   },
+   {
+    "f": "torsoUp",
+    "min": 40,
+    "max": 80,
+    "lo": "Lower a little — keep your belly on the mat.",
+    "hi": "Lift your chest off the mat."
+   }
+  ]
+ },
+ {
+  "key": "child",
+  "id": "balasana",
+  "cat": "kneeling",
+  "symmetric": true,
+  "camera": "side",
+  "hold": 60,
+  "names": {
+   "sa": "बालासन",
+   "iast": "Bālāsana",
+   "en": "Child’s pose"
+  },
+  "meaning": "bāla — child.",
+  "form": [
+   "Kneel with the big toes together and sit back toward the heels, knees together or apart.",
+   "Fold forward and rest the forehead on the mat or a block.",
+   "Rest the arms alongside the body or stretch them forward."
+  ],
+  "benefit": "A restful pose that gently stretches the back, hips and ankles.",
+  "care": "Widen the knees, or place a cushion between the hips and heels, if the knees or hips are tight.",
+  "sideA": null,
+  "checks": [
+   {
+    "f": "knee_A",
+    "max": 50,
+    "hi": "Sit your hips back toward your heels."
+   },
+   {
+    "f": "knee_B",
+    "max": 50,
+    "hi": "Sit your hips back toward your heels."
+   },
+   {
+    "f": "hip_A",
+    "max": 50,
+    "hi": "Fold your chest down toward your thighs.",
+    "w": 0.8
+   },
+   {
+    "f": "hip_B",
+    "max": 50,
+    "hi": "Fold your chest down toward your thighs.",
+    "w": 0.8
+   },
+   {
+    "f": "torsoUp",
+    "min": 85,
+    "lo": "Fold forward and rest your forehead down."
+   },
+   {
+    "f": "hipLift",
+    "max": 0.5,
+    "hi": "Sit your hips back onto your heels.",
+    "w": 0.6
+   }
+  ]
+ },
+ {
+  "key": "extended-puppy",
+  "id": "uttanasisosana",
+  "cat": "kneeling",
+  "symmetric": true,
+  "camera": "side",
+  "hold": 30,
+  "names": {
+   "sa": "उत्तानशिशोसन",
+   "iast": "Uttāna Śiśosana",
+   "en": "Extended puppy"
+  },
+  "meaning": "uttāna — an intense stretch; śiśu — a young one, the puppy.",
+  "form": [
+   "From hands and knees, keep the hips over the knees and walk the hands forward.",
+   "Lower the chest and forehead toward the mat, arms straight and shoulder-width apart.",
+   "Let the chest melt down while the hips stay high over the knees."
+  ],
+  "benefit": "Stretches the shoulders, upper back and spine.",
+  "care": "Rest the forehead on a block, pad the knees, and ease off if the shoulders pinch.",
+  "sideA": null,
+  "checks": [
+   {
+    "f": "thighUp_A",
+    "min": 150,
+    "lo": "Keep your hips stacked over your {A} knee."
+   },
+   {
+    "f": "thighUp_B",
+    "min": 150,
+    "lo": "Keep your hips stacked over your {B} knee."
+   },
+   {
+    "f": "knee_A",
+    "max": 120,
+    "hi": "Lower your {A} knee to the mat.",
+    "w": 0.6
+   },
+   {
+    "f": "knee_B",
+    "max": 120,
+    "hi": "Lower your {B} knee to the mat.",
+    "w": 0.6
+   },
+   {
+    "f": "torsoUp",
+    "min": 105,
+    "lo": "Melt your chest down toward the mat."
+   },
+   {
+    "f": "handReach",
+    "min": 1.8,
+    "lo": "Walk your hands further forward.",
+    "w": 0.6
+   }
+  ],
+  "doubt": "Uttāna Śiśosana is a modern studio name; “śiśosana” is irregular (śiśu + āsana would give śiśvāsana by sandhi). I kept the spelling in common use; the Devanāgarī follows it."
+ },
+ {
+  "key": "lizard",
+  "id": "utthanaprsthasana",
+  "cat": "kneeling",
+  "symmetric": false,
+  "camera": "side",
+  "hold": 30,
+  "names": {
+   "sa": "उत्थानपृष्ठासन",
+   "iast": "Utthāna Pṛṣṭhāsana",
+   "en": "Lizard"
+  },
+  "meaning": "utthāna — rising, stretching; pṛṣṭha — the back: a modern name.",
+  "form": [
+   "From a low lunge, place both hands on the mat inside the front foot.",
+   "Turn the front toes out slightly and keep the back leg long, knee down or lifted.",
+   "Lower onto the forearms or blocks if the hips allow, keeping the chest long."
+  ],
+  "benefit": "Stretches the front of the back hip and the groin and outer hip of the front leg.",
+  "care": "Pad the back knee, stay on the hands or blocks if the hips are tight, and keep the front knee over the ankle.",
+  "sideA": "front leg",
+  "checks": [
+   {
+    "f": "knee_A",
+    "min": 50,
+    "max": 100,
+    "lo": "Step your front ({A}) foot forward a little.",
+    "hi": "Bend your front ({A}) knee deeper."
+   },
+   {
+    "f": "knee_B",
+    "min": 110,
+    "lo": "Slide your back ({B}) leg further back."
+   },
+   {
+    "f": "torsoUp",
+    "min": 50,
+    "max": 110,
+    "lo": "Lower your chest toward the mat inside your front leg.",
+    "hi": "Lift your chest a little."
+   },
+   {
+    "f": "hipLift",
+    "max": 0.8,
+    "hi": "Sink your hips lower.",
+    "w": 0.7
+   },
+   {
+    "f": "armUp_A",
+    "min": 120,
+    "lo": "Bring your {A} hand down to the mat.",
+    "w": 0.5
+   },
+   {
+    "f": "armUp_B",
+    "min": 120,
+    "lo": "Bring your {B} hand down to the mat.",
+    "w": 0.5
+   }
+  ],
+  "doubt": "Utthāna Pṛṣṭhāsana (often spelled Utthan Pristhasana) is a modern studio name; nothing in it means “lizard”, and the expansion of “utthan” to utthāna is my reading."
+ },
+ {
+  "key": "side-reclining-leg-lift",
+  "id": "anantasana",
+  "cat": "supine",
+  "symmetric": false,
+  "camera": "front",
+  "hold": 20,
+  "names": {
+   "sa": "अनन्तासन",
+   "iast": "Anantāsana",
+   "en": "Side-reclining leg lift"
+  },
+  "meaning": "Ananta — the endless one, the serpent on whom Viṣṇu rests.",
+  "form": [
+   "Lie on one side, legs long and stacked, head resting on the lower hand with the elbow bent.",
+   "Bend the top knee and catch the big toe with the first two fingers of the top hand.",
+   "Straighten the top leg up toward the ceiling, keeping the body in one line."
+  ],
+  "benefit": "Stretches the backs and insides of the legs and works the sides of the trunk to keep you balanced.",
+  "care": "Use a strap around the top foot, and keep the body from rolling back.",
+  "sideA": "top (lifted) leg",
+  "checks": [
+   {
+    "f": "knee_A",
+    "min": 150,
+    "lo": "Straighten your top ({A}) leg toward the ceiling."
+   },
+   {
+    "f": "knee_B",
+    "min": 160,
+    "lo": "Keep your lower ({B}) leg long on the mat."
+   },
+   {
+    "f": "thighUp_A",
+    "max": 45,
+    "hi": "Lift your {A} leg up toward the ceiling."
+   },
+   {
+    "f": "legSpread",
+    "min": 60,
+    "lo": "Lift your top ({A}) leg higher.",
+    "w": 0.6
+   },
+   {
+    "f": "torsoUp",
+    "min": 70,
+    "max": 110,
+    "lo": "Lie down along your side in one line.",
+    "hi": "Lie down along your side in one line."
+   },
+   {
+    "f": "armUp_A",
+    "max": 40,
+    "hi": "Reach your {A} hand up to your foot.",
+    "w": 0.6
+   }
+  ]
+ },
+ {
+  "key": "dolphin-plank",
+  "id": "makaraadhomukhasvanasana",
+  "cat": "arm-support",
+  "symmetric": true,
+  "camera": "side",
+  "hold": 20,
+  "names": {
+   "sa": "मकर अधोमुखश्वानासन",
+   "iast": "Makara Adho Mukha Śvānāsana",
+   "en": "Dolphin plank"
+  },
+  "meaning": "makara — a sea creature (crocodile or dolphin); adho mukha śvāna — downward-facing dog.",
+  "form": [
+   "Lie on your front, elbows under the shoulders and forearms parallel.",
+   "Tuck the toes and lift the knees and hips off the mat.",
+   "Hold one straight line from head to heels, pressing the forearms down."
+  ],
+  "benefit": "Strengthens the shoulders, core and back.",
+  "care": "Lower the knees to make it lighter, and don’t let the hips sag or pike.",
+  "sideA": null,
+  "checks": [
+   {
+    "f": "hip_A",
+    "min": 160,
+    "lo": "Make one straight line from head to heels."
+   },
+   {
+    "f": "hip_B",
+    "min": 160,
+    "lo": "Make one straight line from head to heels."
+   },
+   {
+    "f": "elbow_A",
+    "max": 110,
+    "hi": "Rest your {A} forearm on the mat, elbow under your shoulder."
+   },
+   {
+    "f": "elbow_B",
+    "max": 110,
+    "hi": "Rest your {B} forearm on the mat, elbow under your shoulder."
+   },
+   {
+    "f": "hipLift",
+    "min": 0.15,
+    "max": 0.9,
+    "lo": "Lift your body off the mat.",
+    "hi": "Lower your hips into one line.",
+    "w": 0.7
+   },
+   {
+    "f": "torsoUp",
+    "min": 60,
+    "max": 100,
+    "lo": "Lift your hips into one line with your shoulders.",
+    "hi": "Lower your hips into one line with your shoulders."
+   }
+  ]
+ },
+ {
+  "key": "low-plank",
+  "id": "caturangadandasana",
+  "cat": "arm-support",
+  "symmetric": true,
+  "camera": "side",
+  "hold": 10,
+  "names": {
+   "sa": "चतुरङ्गदण्डासन",
+   "iast": "Caturaṅga Daṇḍāsana",
+   "en": "Four-limbed staff (low plank)"
+  },
+  "meaning": "catur — four; aṅga — limb; daṇḍa — staff.",
+  "form": [
+   "From plank, shift slightly forward onto the toes.",
+   "Bend the elbows straight back, close to the sides, and lower until the upper arms are parallel to the floor.",
+   "Keep the body in one straight line, hovering just above the mat."
+  ],
+  "benefit": "Strengthens the arms, wrists, shoulders and core.",
+  "care": "Lower the knees to the mat, or stop higher, rather than letting the shoulders dip below the elbows.",
+  "sideA": null,
+  "checks": [
+   {
+    "f": "elbow_A",
+    "min": 70,
+    "max": 120,
+    "lo": "Don’t dip too low — keep your shoulders at elbow height.",
+    "hi": "Bend your {A} elbow more — lower toward the mat."
+   },
+   {
+    "f": "elbow_B",
+    "min": 70,
+    "max": 120,
+    "lo": "Don’t dip too low — keep your shoulders at elbow height.",
+    "hi": "Bend your {B} elbow more — lower toward the mat."
+   },
+   {
+    "f": "hip_A",
+    "min": 160,
+    "lo": "Keep one straight line from head to heels."
+   },
+   {
+    "f": "hip_B",
+    "min": 160,
+    "lo": "Keep one straight line from head to heels."
+   },
+   {
+    "f": "torsoUp",
+    "min": 75,
+    "max": 100,
+    "lo": "Lift your hips into one line with your shoulders.",
+    "hi": "Lower your hips into one line with your shoulders."
+   },
+   {
+    "f": "hipLift",
+    "min": 0.05,
+    "max": 0.6,
+    "lo": "Hover your body just above the mat.",
+    "hi": "Lower your hips into one line.",
+    "w": 0.6
+   }
+  ]
+ },
+ {
+  "key": "upward-bow",
+  "id": "urdhvadhanurasana",
+  "cat": "supine",
+  "symmetric": true,
+  "camera": "side",
+  "hold": 10,
+  "names": {
+   "sa": "ऊर्ध्वधनुरासन",
+   "iast": "Ūrdhva Dhanurāsana",
+   "en": "Upward bow (wheel)"
+  },
+  "meaning": "ūrdhva — upward; dhanus — bow; also called Cakrāsana, cakra — wheel.",
+  "form": [
+   "Lie on your back, knees bent and feet hip-width apart near the hips; place the hands beside the ears, fingers toward the shoulders.",
+   "Press into the hands and feet and lift the hips, then rest on the crown of the head.",
+   "Straighten the arms to lift the head off the floor and arch the whole back."
+  ],
+  "benefit": "Strengthens the arms, legs and back and opens the chest and shoulders.",
+  "care": "Warm up with Bridge first, keep the knees and feet parallel, and skip it with a back, shoulder or wrist injury.",
+  "sideA": null,
+  "checks": [
+   {
+    "f": "elbow_A",
+    "min": 150,
+    "lo": "Straighten your {A} arm — press the floor away."
+   },
+   {
+    "f": "elbow_B",
+    "min": 150,
+    "lo": "Straighten your {B} arm — press the floor away."
+   },
+   {
+    "f": "torsoUp",
+    "min": 100,
+    "lo": "Lift your hips higher."
+   },
+   {
+    "f": "hipLift",
+    "min": 0.5,
+    "lo": "Press into your feet and lift your hips higher."
+   },
+   {
+    "f": "shoulder_A",
+    "min": 120,
+    "lo": "Press the floor away and open your {A} shoulder.",
+    "w": 0.7
+   },
+   {
+    "f": "shoulder_B",
+    "min": 120,
+    "lo": "Press the floor away and open your {B} shoulder.",
+    "w": 0.7
+   }
+  ]
+ },
+ {
+  "key": "upward-plank",
+  "id": "purvottanasana",
+  "cat": "arm-support",
+  "symmetric": true,
+  "camera": "side",
+  "hold": 15,
+  "names": {
+   "sa": "पूर्वोत्तानासन",
+   "iast": "Pūrvottānāsana",
+   "en": "Upward plank"
+  },
+  "meaning": "pūrva — east, the front of the body; uttāna — an intense stretch.",
+  "form": [
+   "Sit in Staff pose and place the hands behind the hips, fingers toward the feet.",
+   "Press into the hands and feet and lift the hips until the body is straight from shoulders to heels.",
+   "Keep the arms straight and the shoulders over the wrists; release the head back only if the neck is comfortable."
+  ],
+  "benefit": "Strengthens the arms, wrists, back and legs and opens the chest and the fronts of the shoulders.",
+  "care": "Bend the knees (reverse table) to make it lighter, and keep the chin in if the neck is sensitive.",
+  "sideA": null,
+  "checks": [
+   {
+    "f": "hip_A",
+    "min": 155,
+    "lo": "Lift your hips into one line with your shoulders and heels."
+   },
+   {
+    "f": "hip_B",
+    "min": 155,
+    "lo": "Lift your hips into one line with your shoulders and heels."
+   },
+   {
+    "f": "elbow_A",
+    "min": 155,
+    "lo": "Straighten your {A} arm."
+   },
+   {
+    "f": "elbow_B",
+    "min": 155,
+    "lo": "Straighten your {B} arm."
+   },
+   {
+    "f": "knee_A",
+    "min": 155,
+    "lo": "Straighten your {A} leg.",
+    "w": 0.7
+   },
+   {
+    "f": "knee_B",
+    "min": 155,
+    "lo": "Straighten your {B} leg.",
+    "w": 0.7
+   }
+  ],
+  "doubt": "pose.js has no face-up/face-down feature, so these checks look almost the same as plank (Phalakāsana); auto-detect may confuse the two."
+ },
+ {
+  "key": "pigeon",
+  "id": "ekapadarajakapotasana",
+  "cat": "seated",
+  "symmetric": false,
+  "camera": "side",
+  "hold": 30,
+  "names": {
+   "sa": "एकपादराजकपोतासन",
+   "iast": "Eka Pāda Rājakapotāsana",
+   "en": "Pigeon (prep)"
+  },
+  "meaning": "eka — one; pāda — foot, leg; rāja — king; kapota — pigeon: here in its preparatory form.",
+  "form": [
+   "From hands and knees, bring one knee forward behind the wrist and lay the shin across the mat.",
+   "Slide the other leg straight back, top of the foot down, and square the hips.",
+   "Lift the chest upright on the fingertips, or fold forward over the front shin."
+  ],
+  "benefit": "Stretches the outer hip of the front leg and the front of the back hip.",
+  "care": "Put a folded blanket under the front hip if it doesn’t reach the floor, flex the front foot, and skip it if the knee hurts.",
+  "sideA": "front (folded) leg",
+  "checks": [
+   {
+    "f": "knee_A",
+    "max": 100,
+    "hi": "Bend your front ({A}) knee more and fold the shin across the mat."
+   },
+   {
+    "f": "knee_B",
+    "min": 150,
+    "lo": "Stretch your back ({B}) leg straight behind you."
+   },
+   {
+    "f": "legSpread",
+    "min": 80,
+    "lo": "Slide your back ({B}) leg further back.",
+    "w": 0.7
+   },
+   {
+    "f": "hipLift",
+    "max": 0.5,
+    "hi": "Let your hips settle down toward the mat."
+   },
+   {
+    "f": "shinUp_A",
+    "min": 60,
+    "lo": "Lay your front ({A}) shin down on the mat.",
+    "w": 0.5
+   }
+  ],
+  "doubt": "Strictly, Eka Pāda Rājakapotāsana is the full pose with the back foot drawn to the head; the “pigeon prep” shape has no classical name of its own (some studios call it Kapotāsana, which in Light on Yoga is a deep kneeling backbend).",
+  "calibrate": false,
+  "calibrateNote": "3DYoga90's pigeon clips show the back knee bent and the thighs together with hips high — not pigeon prep — so they don't define this pose"
+ },
+ {
+  "key": "camel",
+  "id": "ustrasana",
+  "cat": "kneeling",
+  "symmetric": true,
+  "camera": "side",
+  "hold": 15,
+  "names": {
+   "sa": "उष्ट्रासन",
+   "iast": "Uṣṭrāsana",
+   "en": "Camel"
+  },
+  "meaning": "uṣṭra — camel.",
+  "form": [
+   "Kneel with the knees hip-width apart and the thighs vertical, tops of the feet or tucked toes on the mat.",
+   "Place the hands on the lower back, lift the chest and draw the shoulders back.",
+   "Keeping the hips over the knees, arch back and reach the hands to the heels."
+  ],
+  "benefit": "Opens the chest, the fronts of the hips and the thighs, and strengthens the back.",
+  "care": "Tuck the toes or keep the hands on the lower back to lessen the depth, and keep the neck long rather than dropping the head hard.",
+  "sideA": null,
+  "checks": [
+   {
+    "f": "thighUp_A",
+    "min": 150,
+    "lo": "Press your hips forward over your {A} knee."
+   },
+   {
+    "f": "thighUp_B",
+    "min": 150,
+    "lo": "Press your hips forward over your {B} knee."
+   },
+   {
+    "f": "torsoUp",
+    "min": 25,
+    "lo": "Lift your chest and lean back further."
+   },
+   {
+    "f": "armUp_A",
+    "min": 140,
+    "lo": "Reach your {A} hand back toward your heel.",
+    "w": 0.7
+   },
+   {
+    "f": "armUp_B",
+    "min": 140,
+    "lo": "Reach your {B} hand back toward your heel.",
+    "w": 0.7
+   }
+  ]
+ },
+ {
+  "key": "cat",
+  "id": "marjaryasana",
+  "cat": "kneeling",
+  "symmetric": true,
+  "camera": "side",
+  "hold": 10,
+  "names": {
+   "sa": "मार्जार्यासन",
+   "iast": "Mārjāryāsana",
+   "en": "Cat"
+  },
+  "meaning": "mārjārī — cat.",
+  "form": [
+   "Come onto hands and knees, wrists under shoulders and knees under hips.",
+   "Exhale and round the spine up toward the ceiling, tucking the tailbone.",
+   "Let the head release toward the chest as the hands press the floor away."
+  ],
+  "benefit": "Gently mobilises the spine and stretches the upper back.",
+  "care": "Pad the knees and move slowly within a comfortable range, especially with neck or back trouble.",
+  "sideA": null,
+  "checks": [
+   {
+    "f": "thighUp_A",
+    "min": 150,
+    "lo": "Stack your hips over your {A} knee."
+   },
+   {
+    "f": "thighUp_B",
+    "min": 150,
+    "lo": "Stack your hips over your {B} knee."
+   },
+   {
+    "f": "armUp_A",
+    "min": 150,
+    "lo": "Stack your {A} shoulder over your wrist."
+   },
+   {
+    "f": "armUp_B",
+    "min": 150,
+    "lo": "Stack your {B} shoulder over your wrist."
+   },
+   {
+    "f": "torsoUp",
+    "min": 65,
+    "max": 115,
+    "lo": "Lower your chest — bring your back toward level.",
+    "hi": "Lift your chest — bring your back toward level."
+   }
+  ],
+  "doubt": "Studio spelling “Marjaryasana” = mārjārī + āsana, so I wrote Mārjāryāsana (long ā in -jār-); Bihar School writes Mārjāri-āsana. Also: no pose.js feature sees the spinal curve or head, so cat and cow get identical table-top checks and cannot be told apart."
+ },
+ {
+  "key": "cow",
+  "id": "bitilasana",
+  "cat": "kneeling",
+  "symmetric": true,
+  "camera": "side",
+  "hold": 10,
+  "names": {
+   "sa": "बितिलासन",
+   "iast": "Bitilāsana",
+   "en": "Cow"
+  },
+  "meaning": "A modern name for the cow-like arch paired with Cat; bitila is said to mean cow, though the word’s origin is unclear.",
+  "form": [
+   "Come onto hands and knees, wrists under shoulders and knees under hips.",
+   "Inhale and let the belly sink toward the floor as the sitting bones lift.",
+   "Broaden across the collarbones, lift the chest and gaze gently forward."
+  ],
+  "benefit": "Gently mobilises the spine and opens the chest.",
+  "care": "Keep the arch in the lower back gentle and the neck long rather than throwing the head back.",
+  "sideA": null,
+  "checks": [
+   {
+    "f": "thighUp_A",
+    "min": 150,
+    "lo": "Stack your hips over your {A} knee."
+   },
+   {
+    "f": "thighUp_B",
+    "min": 150,
+    "lo": "Stack your hips over your {B} knee."
+   },
+   {
+    "f": "armUp_A",
+    "min": 150,
+    "lo": "Stack your {A} shoulder over your wrist."
+   },
+   {
+    "f": "armUp_B",
+    "min": 150,
+    "lo": "Stack your {B} shoulder over your wrist."
+   },
+   {
+    "f": "torsoUp",
+    "min": 65,
+    "max": 115,
+    "lo": "Lower your chest — bring your back toward level.",
+    "hi": "Lift your chest — bring your back toward level."
+   }
+  ],
+  "doubt": "Bitilāsana is a modern studio name; “bitila” is not a standard Sanskrit word for cow (that is go), so the meaning line and the Devanāgarī are unverified. Like cat, its checks cannot see the spinal curve, so cat and cow look identical to the scorer."
+ },
+ {
+  "key": "bow",
+  "id": "dhanurasana",
+  "cat": "prone",
+  "symmetric": true,
+  "camera": "side",
+  "hold": 15,
+  "names": {
+   "sa": "धनुरासन",
+   "iast": "Dhanurāsana",
+   "en": "Bow"
+  },
+  "meaning": "dhanus — bow.",
+  "form": [
+   "Lie on your front and bend the knees, heels toward the hips.",
+   "Reach back and hold the outsides of the ankles.",
+   "Press the feet back into the hands to lift the chest and thighs off the mat, arms straight."
+  ],
+  "benefit": "Strengthens the back and opens the chest, shoulders and fronts of the thighs.",
+  "care": "Lift only as high as the lower back is comfortable, keep the knees no wider than the hips, and use a strap if the ankles are out of reach.",
+  "sideA": null,
+  "checks": [
+   {
+    "f": "torsoUp",
+    "max": 75,
+    "hi": "Lift your chest off the mat."
+   },
+   {
+    "f": "knee_A",
+    "min": 40,
+    "max": 110,
+    "lo": "Press your {A} foot back into your hand.",
+    "hi": "Bend your {A} knee and hold your ankle."
+   },
+   {
+    "f": "knee_B",
+    "min": 40,
+    "max": 110,
+    "lo": "Press your {B} foot back into your hand.",
+    "hi": "Bend your {B} knee and hold your ankle."
+   },
+   {
+    "f": "elbow_A",
+    "min": 150,
+    "lo": "Straighten your {A} arm — let the legs do the lifting.",
+    "w": 0.7
+   },
+   {
+    "f": "elbow_B",
+    "min": 150,
+    "lo": "Straighten your {B} arm — let the legs do the lifting.",
+    "w": 0.7
+   },
+   {
+    "f": "hipLift",
+    "max": -0.3,
+    "hi": "Press your feet up and back to lift into the bow."
+   }
+  ]
+ }
+]
