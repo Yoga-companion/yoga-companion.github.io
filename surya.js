@@ -44,7 +44,7 @@ export const SURYA_POSES = {
   },
   padahastasana: {
     id: 'padahastasana', symmetric: true, camera: 'side',
-    names: { sa: 'पादहस्तासन', iast: 'Pādahastāsana', en: 'Hand-to-foot pose' },
+    names: { sa: 'पादहस्तासन', iast: 'Pādahastāsana', en: 'Hand-to-foot forward fold' },
     figure: ASANA_BY_ID.uttanasana.figure,
     checks: [
       { f: 'torsoUp', min: 95, lo: 'Fold further forward from the hips.' },

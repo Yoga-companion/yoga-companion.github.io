@@ -171,11 +171,14 @@ const CORE_ASANAS = [
   },
   {
     id: 'uttanasana', key: 'standing-forward-bend', cat: 'standing', symmetric: true, camera: 'side', hold: 20,
-    names: { sa: 'उत्तानासन', iast: 'Uttānāsana', en: 'Standing forward fold' },
-    meaning: 'uttāna — an intense stretch.',
+    // The name most Indian traditions use (and Sūrya Namaskāra's third
+    // position); the id and the Iyengar name Uttānāsana are kept, so links and
+    // searches for it still work.
+    names: { sa: 'पादहस्तासन', iast: 'Pādahastāsana', en: 'Hand-to-foot forward fold' },
+    meaning: 'pāda — foot; hasta — hand. Also called Uttānāsana (uttāna — an intense stretch).',
     form: [
       'From standing, hinge at the hips and fold forward.',
-      'Let the head hang; hold the ankles or rest the hands on the floor.',
+      'Let the head hang; hold the backs of the ankles, or place the palms beside or under the feet.',
       'Keep the legs long — bend the knees a little if the hamstrings are tight.',
     ],
     benefit: 'Stretches the hamstrings and calves.',

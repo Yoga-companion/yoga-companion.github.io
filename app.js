@@ -6,10 +6,11 @@ import { ASANAS, ASANA_BY_ID, CATEGORIES, CLASS_NAMES } from './asanas.js';
 import { figureSVG, toLandmarks, blendFigures } from './figure.js';
 import { computeFeatures, bodyCoverage, BODY_CONNECTIONS, BODY_JOINTS } from './pose.js';
 import { scoreAsana, rankAsanas } from './scorer.js';
-import { loadModel, predict, classifierFeatures } from './classifier.js';
+import { loadModel, predict, classifierFeatures, POOL, poolProbs } from './classifier.js';
 import { SURYA_POSES, SURYA_STEPS, BREATH_WORD, createSurya, scoreSurya, stepSurya, suryaLegWord, suryaFigure } from './surya.js';
 import { createLandmarkFilter } from './smoothing.js';
-import { choosePerson, bodyBox, bodySpeed, checkLight } from './room.js';
+import { choosePerson, bodyBox, createStillness, checkLight } from './room.js';
+import { createVoter } from './autodetect.js';
 import { loadLandmarker, getLoadedLandmarker, getLoadedVariant } from './mediapipe.js';
 import { openCamera, describeCameraError, watchCameraPermission } from './camera.js';
 
@@ -18,12 +19,12 @@ import { openCamera, describeCameraError, watchCameraPermission } from './camera
 const DEMO = new URLSearchParams(location.search).get('demo');
 
 // ============================================================ tuning
-const AUTO_WINDOW = 20;        // auto-detect: frames considered …
-const AUTO_LOCK = 13;          // … and how many must agree to name a pose
-const AUTO_KEEP = 6;           // a named pose stays until it falls below this
-const PROB_SMOOTH = 0.35;      // weight of the newest frame in the classifier's smoothed output
+const AUTO = { windowMs: 500, lockMs: 300, keepMs: 150 }; // auto-detect timing, see autodetect.js
+const PROB_TAU_MS = 80;        // the classifier's output is smoothed over about this long
 const AUTO_MIN_P = 0.5;        // auto-detect: the classifier must be at least this sure …
-const STILL = 0.8;             // … while the body is roughly still (torso lengths / s)
+const STILL = 0.8;             // … while the body is roughly still (torso lengths / s) …
+const STILL_SPAN_MS = 300;     // … over this long (room.js, createStillness) …
+const AUTO_RULES_MIN = 0.5;    // … and the pose's own checks give it at least this (tools/measure_autodetect.mjs)
 const AGREE_P = 0.12;          // guided: the classifier must give the chosen pose at least this
 const LIGHT_EVERY_MS = 1000;
 const OUT_GRACE_MS = 1500;     // a brief wobble out of the pose doesn't reset the hold
@@ -222,10 +223,9 @@ let permissionWatched = false, debugMode = false;
 const S = {
   target: null,                // chosen pose ('surya' for Sūrya Namaskāra), or null for auto-detect
   locked: null,                // auto-detect: the pose being done
-  votes: [],
   holdMs: 0, outSince: 0, lastTs: 0, done: false,
   img: null, world: null,      // smoothed landmarks
-  probs: null, top: null,      // classifier output, smoothed over frames
+  probs: null, pooled: null, top: null, // classifier output, smoothed; pooled: see POOL
   speed: 0, center: null,      // how fast the body moves; where the tracked person is
   light: null, lightAt: 0,
   surya: null,
@@ -235,17 +235,28 @@ const S = {
 };
 const imgFilter = createLandmarkFilter({ minCutoff: 1.2, beta: 4 });
 const worldFilter = createLandmarkFilter({ minCutoff: 1.2, beta: 2 });
+const stillness = createStillness(STILL_SPAN_MS);
+const voter = createVoter(AUTO);
 
 // ------------------------------------------------------------ classifier
 // Trained on real people (see classifier.js); without it the rule checks
 // alone decide, as in the first prototype.
+// Classes the model can't tell apart are pooled (classifier.js, POOL); among
+// their poses the rule checks choose (RULE_PICK, e.g. Pādahastāsana or Ardha
+// Uttānāsana).
 let MODEL = null, CLASS_ASANA = [];
+const RULE_PICK = {};
+const idOfKey = (k) => ASANAS.find((a) => a.key === k)?.id ?? null;
 const modelReady = (async () => {
   try {
     const res = await fetch('models/asana_mlp.json');
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     MODEL = loadModel(await res.json());
-    CLASS_ASANA = MODEL.classes.map((k) => ASANAS.find((a) => a.key === k)?.id ?? null);
+    CLASS_ASANA = MODEL.classes.map(idOfKey);
+    for (const [from, to] of Object.entries(POOL)) {
+      const a = idOfKey(to), b = idOfKey(from);
+      if (a && b) (RULE_PICK[a] ||= []).push(b);
+    }
   } catch (err) {
     console.warn('Pose classifier unavailable; using the rule checks alone.', err);
   }
@@ -258,22 +269,26 @@ function className(i) {
   return n ? n[1] : MODEL.classes[i];
 }
 
-function updateProbs(f) {
-  if (!MODEL) { S.probs = null; S.top = null; return; }
+function updateProbs(f, dt) {
+  if (!MODEL) { S.probs = S.pooled = S.top = null; return; }
   const x = classifierFeatures(S.world, f);
   if (!x) return;
   const p = predict(MODEL, x);
   if (!S.probs) S.probs = p;
-  else for (let i = 0; i < p.length; i++) S.probs[i] += PROB_SMOOTH * (p[i] - S.probs[i]);
+  else {
+    const k = 1 - Math.exp(-dt / PROB_TAU_MS);
+    for (let i = 0; i < p.length; i++) S.probs[i] += k * (p[i] - S.probs[i]);
+  }
+  S.pooled = poolProbs(S.probs, MODEL.classes);
   let best = 0;
-  for (let i = 1; i < S.probs.length; i++) if (S.probs[i] > S.probs[best]) best = i;
-  S.top = { i: best, p: S.probs[best], id: CLASS_ASANA[best] };
+  for (let i = 1; i < S.pooled.length; i++) if (S.pooled[i] > S.pooled[best]) best = i;
+  S.top = { i: best, p: S.pooled[best], id: CLASS_ASANA[best] };
 }
 
 function probOf(id) {
-  if (!S.probs || !ASANA_BY_ID[id]?.key) return null;
+  if (!S.pooled || !ASANA_BY_ID[id]?.key) return null;
   const i = MODEL.classes.indexOf(ASANA_BY_ID[id].key);
-  return i < 0 ? null : S.probs[i];
+  return i < 0 ? null : S.pooled[i];
 }
 
 // Guided practice: the checks give the corrections; the classifier makes sure
@@ -362,7 +377,7 @@ function setTarget(id) {
   if (S.target === id && S.cardFor !== undefined) return;
   S.target = id;
   S.locked = null;
-  S.votes = [];
+  voter.reset();
   S.surya = id === 'surya' ? createSurya() : null;
   resetHold();
   if (pickerEl) pickerEl.value = id || '';
@@ -484,14 +499,14 @@ function processFrame(frame, ts) {
 
   if (!frame.image || !frame.world) {
     S.img = S.world = null;
-    S.probs = S.top = null;
-    imgFilter.reset(); worldFilter.reset();
+    S.probs = S.pooled = S.top = null;
+    imgFilter.reset(); worldFilter.reset(); stillness.reset();
     showNoBody('Step into view — the camera needs to see your whole body.', ts, dt);
     return;
   }
   S.img = imgFilter.filter(frame.image, ts);
   const world = worldFilter.filter(frame.world, ts);
-  S.speed += 0.3 * (bodySpeed(S.world, world, dt) - S.speed);
+  S.speed = stillness.update(world, ts);
   S.world = world;
   const box = bodyBox(S.img);
   if (box) S.center = { x: box.cx, y: box.cy };
@@ -507,14 +522,14 @@ function processFrame(frame, ts) {
   }
 
   const f = computeFeatures(S.world);
-  updateProbs(f);
+  updateProbs(f, dt);
   if (S.target === 'surya') { suryaFrame(f, ts); if (debugMode) drawDebug(f, [], null); return; }
   const ranked = S.target && MODEL ? [] : rankAsanas(f, ASANAS, S.img);
   let res = null;
   if (S.target) {
     res = withClassifier(ASANA_BY_ID[S.target], scoreAsana(ASANA_BY_ID[S.target], f, S.img));
   } else {
-    autoDetect(ranked);
+    autoDetect(ranked, ts, dt);
     if (S.locked) res = withClassifier(ASANA_BY_ID[S.locked], scoreAsana(ASANA_BY_ID[S.locked], f, S.img));
   }
   drawBody(S.img, res);
@@ -524,30 +539,36 @@ function processFrame(frame, ts) {
 }
 
 // Auto-detect: name a pose once it has clearly led for most of the last
-// frames — by the classifier when it is loaded (only while the body is
+// moment — by the classifier when it is loaded (only while the body is
 // roughly still, so passing through a shape on the way to another doesn't
-// count), else by the rule checks.
-function autoDetect(ranked) {
+// count, and only when the pose's own checks half agree: facing the camera,
+// depth is unclear and the classifier alone can name a lookalike), else by
+// the rule checks.
+function autoDetect(ranked, ts, dt) {
   let vote = null;
   if (MODEL) {
-    if (S.top && S.top.id && S.top.p >= AUTO_MIN_P && S.speed < STILL) vote = S.top.id;
+    if (S.top && S.top.id && S.top.p >= AUTO_MIN_P && S.speed < STILL) {
+      const pick = pickByRules(S.top.id, ranked);
+      if (pick.score >= AUTO_RULES_MIN) vote = pick.id;
+    }
   } else {
     const [top, second] = ranked;
     if (top.score >= 0.5 && top.score - second.score >= 0.08) vote = top.id;
   }
-  S.votes.push(vote);
-  if (S.votes.length > AUTO_WINDOW) S.votes.shift();
-  const counts = new Map();
-  for (const v of S.votes) if (v) counts.set(v, (counts.get(v) || 0) + 1);
-  let best = null, bestN = 0;
-  for (const [id, n] of counts) if (n > bestN) { best = id; bestN = n; }
-  const keep = S.locked && (counts.get(S.locked) || 0) >= AUTO_KEEP;
-  const next = bestN >= AUTO_LOCK ? best : keep ? S.locked : null;
+  const next = voter.update(vote, ts, dt);
   if (next !== S.locked) {
     S.locked = next;
     resetHold();
     renderCard(next);
   }
+}
+
+// Among poses the model sees as one shape (POOL), the rule checks choose.
+// Returns the pose and its rule score.
+function pickByRules(id, ranked) {
+  const score = (x) => ranked.find((r) => r.id === x)?.score ?? 0;
+  const best = (RULE_PICK[id] || []).reduce((b, x) => (score(x) > score(b) ? x : b), id);
+  return { id: best, score: score(best) };
 }
 
 function tickHold(inPose, ts, dt) {
@@ -822,7 +843,8 @@ function drawDebug(f, ranked, res) {
     lines.push(`${fmt(keys[i])}   ${fmt(keys[i + 1])}`);
   }
   if (S.probs) {
-    lines.push(`— classifier (moving ${S.speed.toFixed(2)}) —`);
+    lines.push(`— classifier (moving ${Number.isFinite(S.speed) ? S.speed.toFixed(2) : '–'}) —`);
+    if (S.top) lines.push(`auto: ${S.top.id ?? className(S.top.i)} ${S.top.p.toFixed(2)} pooled → ${S.locked ?? 'not named'}`);
     const order = [...S.probs.keys()].sort((x, y) => S.probs[y] - S.probs[x]).slice(0, 5);
     for (const i of order) lines.push(`${MODEL.classes[i].padEnd(24)} ${S.probs[i].toFixed(2)}${CLASS_ASANA[i] ? '' : '  (not in library)'}`);
   }

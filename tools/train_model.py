@@ -143,7 +143,8 @@ def evaluate(X, meta):
     clip_top1 = sum(c for c, _ in per.values()) / n_clips
     # Stress tests (never trained on): clip accuracy under each condition.
     stress = {}
-    for code, name in ((2, 'camera tilted 15–25°'), (3, 'heavy tracking jitter (3 cm)'), (4, 'one limb badly mis-tracked')):
+    for code, name in ((2, 'camera tilted 15–25°'), (3, 'heavy tracking jitter (3 cm)'), (4, 'one limb badly mis-tracked'),
+                       (5, 'turned to face the camera, depth flattened')):
         m = aug == code
         if not m.any():
             continue
@@ -155,7 +156,18 @@ def evaluate(X, meta):
             'frameTop1': float(np.mean(P[m].argmax(1) == y[m])),
             'clipTop1': float(np.mean([np.mean(v, 0).argmax() == cy[s] for s, v in cp.items()])),
         }
+    # By the side the camera saw the teacher from (build_features.mjs, viewAngle):
+    # facing the camera is the hard case, depth being what MediaPipe judges worst.
+    by_view = {}
+    if 'view' in meta:
+        view = np.array(meta['view'])
+        clip_view = {s: v for s, v in zip(seq[te], view[te])}
+        for name, lo, hi in (('facing the camera (<30°)', 0, 30), ('angled (30–60°)', 30, 60), ('side-on (>60°)', 60, 91)):
+            ss = [s for s in clip_p if lo <= clip_view[s] < hi]
+            if ss:
+                by_view[name] = {'clips': len(ss), 'clipTop1': float(np.mean([np.mean(clip_p[s], 0).argmax() == clip_y[s] for s in ss]))}
     report = {
+        'byView': by_view,
         'stress': stress,
         'protocol': f'{FOLDS}-fold CV grouped by source channel (unseen teachers/rooms); augmented copies train-only',
         'frames': int(te.sum()), 'clips': n_clips, 'classes': C,
@@ -166,6 +178,42 @@ def evaluate(X, meta):
         'confusions': [[a, b, c] for (a, b), c in conf.most_common(40)],
     }
     return report, P, clip_probs
+
+
+def cross_view(X, meta):
+    """A pose learned from one side, recognised from the other: train only on
+    clips filmed side-on or angled (>=30°, see tools/frames.mjs), test on real
+    clips of teachers facing the camera (<30°) — and the other way round —
+    still grouped by source, so test teachers are unseen too. Only classes
+    with at least 5 clips each way count."""
+    y = np.array(meta['label']); aug = np.array(meta['aug']); seq = np.array(meta['seq'])
+    view = np.array(meta['view']); groups = np.array(meta['group'])
+    front_clip = view < 30
+    clips_by = defaultdict(lambda: [set(), set()])
+    for s_, t, f in zip(seq[aug == 0], y[aug == 0], front_clip[aug == 0]):
+        clips_by[t][int(f)].add(s_)
+    ok = np.array([len(clips_by[t][0]) >= 5 and len(clips_by[t][1]) >= 5 for t in y])
+    fold = group_folds(list(groups), FOLDS)
+    out, clip_probs = {}, {}
+    for name, train_front in (('learned side-on, tested facing the camera', False), ('learned facing the camera, tested side-on', True)):
+        hits = []
+        for k in range(FOLDS):
+            tr = (fold != k) & (aug <= 1) & (front_clip == train_front)
+            te = (fold == k) & (aug == 0) & (front_clip != train_front) & ok
+            if not te.any():
+                continue
+            model = fit_ensemble(X[tr], y[tr], len(meta['classes']), seed=k)
+            P = probs(model, X[te])
+            cp, cy = defaultdict(list), {}
+            for p_, s_, t in zip(P, seq[te], y[te]):
+                cp[s_].append(p_); cy[s_] = t
+            hits += [np.mean(v, 0).argmax() == cy[s_] for s_, v in cp.items()]
+            if not train_front:
+                clip_probs.update({int(s_): np.mean(v, 0) for s_, v in cp.items()})
+        out[name] = {'clips': len(hits), 'clipTop1': float(np.mean(hits)),
+                     'classes': int(len({t for t in y[ok]}))}
+        print(f'  {name}: {np.mean(hits):.1%} of {len(hits)} clips', file=sys.stderr)
+    return out, clip_probs
 
 
 def b64(a):
@@ -200,6 +248,8 @@ def main():
     X = np.fromfile(prefix + '.f32', dtype='<f4').reshape(-1, meta['nFeatures']).astype(np.float32)
     print(f'{len(X)} rows, {len(meta["classes"])} classes', file=sys.stderr)
     report, P, clip_probs = evaluate(X, meta)
+    if '--cross-view' in sys.argv:
+        report['crossView'], _ = cross_view(X, meta)
     print(json.dumps({k: v for k, v in report.items() if k not in ('perClass', 'confusions')}, indent=1))
     weakest = sorted(report['perClass'].items(), key=lambda kv: kv[1]['acc'])[:15]
     print('weakest:', ', '.join(f"{k} {v['acc']:.0%}/{v['clips']}" for k, v in weakest))

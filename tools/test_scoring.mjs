@@ -8,6 +8,8 @@
 //   8    the Sūrya Namaskāra tracker follows the sequence
 //   9    the classifier's features don't change when the body turns or scales
 //   10   with two people in view, the one practising is followed
+//   11   auto-detect: a still body reads as still despite tracking jitter, and
+//        a pose is named after the same time at any frame rate
 //
 // What this does NOT show: accuracy on real people. That is measured on the
 // 3DYoga90 clips by tools/train_model.py and tools/calibrate.mjs (see
@@ -19,7 +21,9 @@ import { computeFeatures, bodyCoverage } from '../pose.js';
 import { scoreAsana, rankAsanas } from '../scorer.js';
 import { classifierFeatures, loadModel, predict, N_FEATURES } from '../classifier.js';
 import { SURYA_POSES, SURYA_STEPS, createSurya, scoreSurya, stepSurya, suryaFigure } from '../surya.js';
-import { choosePerson } from '../room.js';
+import { choosePerson, createStillness } from '../room.js';
+import { createVoter } from '../autodetect.js';
+import { createLandmarkFilter } from '../smoothing.js';
 import fs from 'node:fs';
 
 // The twelve first poses, with figures drawn by hand; the rule-ranking tests
@@ -254,6 +258,49 @@ console.log('10. Two people in view: the one practising is followed');
   check(choosePerson([passerby, me], { x: 0.5, y: 0.5 }) === 1, 'kept: lost the tracked person');
   const near = person(0.8, 0.95);
   check(choosePerson([me, near], { x: 0.5, y: 0.5 }) === 0, 'switched to someone only a little bigger');
+}
+
+// ---------------------------------------------------------------- 11. auto-detect timing
+console.log('11. Auto-detect: stillness under jitter, timing at any frame rate');
+{
+  const rand = rng(11);
+  const gauss = () => Math.sqrt(-2 * Math.log(rand() + 1e-12)) * Math.cos(2 * Math.PI * rand());
+  // A still fold, tracked with 4 cm of jitter (a folded body wobbles most),
+  // and the same body moving at 0.8 m/s (twice the stillness limit of 0.8
+  // torso lengths a second, for this 0.5 m torso).
+  const base = toLandmarks(ASANA_BY_ID.uttanasana.figure).world;
+  for (const fps of [12, 30]) {
+    for (const [label, v, want] of [['still', 0, true], ['moving', 0.8, false]]) {
+      const filter = createLandmarkFilter({ minCutoff: 1.2, beta: 2 });
+      const still = createStillness(300);
+      let n = 0, ok = 0;
+      for (let k = 0; k < fps * 5; k++) {
+        const ts = (k * 1000) / fps;
+        const shift = (v * ts) / 1000;
+        const w = filter.filter(base.map((q) => ({ x: q.x + 0.04 * gauss() + shift, y: q.y + 0.04 * gauss(), z: q.z + 0.04 * gauss() })), ts);
+        const speed = still.update(w, ts);
+        if (k > fps) { n++; ok += (speed < 0.8) === want; }
+      }
+      check(ok / n > 0.97, `${label} body at ${fps} fps read right only ${Math.round((100 * ok) / n)}% of the time`);
+    }
+  }
+  // The same steady guess is named after the same time at 12 and 30 fps.
+  const lockAfter = (fps) => {
+    const v = createVoter({ windowMs: 500, lockMs: 300, keepMs: 150 });
+    for (let k = 1; k < fps * 2; k++) if (v.update('tadasana', (k * 1000) / fps, 1000 / fps)) return (k * 1000) / fps;
+    return Infinity;
+  };
+  const t12 = lockAfter(12), t30 = lockAfter(30);
+  check(Math.abs(t12 - t30) <= 90 && t30 < 400, `named after ${t12.toFixed(0)} ms at 12 fps, ${t30.toFixed(0)} ms at 30 fps`);
+  console.log(`   named after ${t30.toFixed(0)} ms at 30 fps, ${t12.toFixed(0)} ms at 12 fps`);
+  // Flickering between two guesses names neither; a named pose survives a brief wobble.
+  const v = createVoter({ windowMs: 500, lockMs: 300, keepMs: 150 });
+  let named = null;
+  for (let k = 1; k < 60; k++) named = v.update(k % 2 ? 'tadasana' : 'utkatasana', k * 33, 33) || named;
+  check(named === null, 'named a pose while the guess flickered');
+  for (let k = 60; k < 90; k++) v.update('tadasana', k * 33, 33);
+  for (let k = 90; k < 94; k++) v.update(null, k * 33, 33);
+  check(v.locked === 'tadasana', 'a brief wobble dropped the named pose');
 }
 
 console.log(`\n${passes} passed, ${failures} failed`);

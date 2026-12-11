@@ -1,30 +1,48 @@
 {
+ "byView": {
+  "facing the camera (<30\u00b0)": {
+   "clips": 1125,
+   "clipTop1": 0.8755555555555555
+  },
+  "angled (30\u201360\u00b0)": {
+   "clips": 706,
+   "clipTop1": 0.8555240793201133
+  },
+  "side-on (>60\u00b0)": {
+   "clips": 3669,
+   "clipTop1": 0.8740801308258381
+  }
+ },
  "stress": {
   "camera tilted 15\u201325\u00b0": {
-   "frameTop1": 0.822035055770544,
-   "clipTop1": 0.872
+   "frameTop1": 0.8193489642613249,
+   "clipTop1": 0.8729090909090909
   },
   "heavy tracking jitter (3 cm)": {
-   "frameTop1": 0.7932733894832689,
-   "clipTop1": 0.8723636363636363
+   "frameTop1": 0.8009560664693831,
+   "clipTop1": 0.8690909090909091
   },
   "one limb badly mis-tracked": {
-   "frameTop1": 0.8015023901661734,
-   "clipTop1": 0.8723636363636363
+   "frameTop1": 0.8041543364443433,
+   "clipTop1": 0.8730909090909091
+  },
+  "turned to face the camera, depth flattened": {
+   "frameTop1": 0.7977691782381061,
+   "clipTop1": 0.8585454545454545
   }
  },
  "protocol": "5-fold CV grouped by source channel (unseen teachers/rooms); augmented copies train-only",
  "frames": 87860,
  "clips": 5500,
  "classes": 90,
- "frameTop1": 0.8299795128613704,
- "frameTop3": 0.9401092647393581,
- "clipTop1": 0.8750909090909091,
- "clipTop3": 0.9661818181818181,
- "clipMacroTop1": 0.8635609238491396,
+ "frameTop1": 0.8279990894605054,
+ "frameTop3": 0.9412702025950376,
+ "clipTop1": 0.872,
+ "clipTop3": 0.9658181818181818,
+ "clipMacroTop1": 0.8616943143355742,
  "perClass": {
   "mountain": {
-   "acc": 0.9386503067484663,
+   "acc": 0.9447852760736196,
    "clips": 163
   },
   "goddess": {
@@ -32,27 +50,27 @@
    "clips": 43
   },
   "eagle": {
-   "acc": 0.8888888888888888,
+   "acc": 0.8666666666666667,
    "clips": 45
   },
   "tree": {
-   "acc": 0.9516129032258065,
+   "acc": 0.9354838709677419,
    "clips": 62
   },
   "chair": {
-   "acc": 0.9,
+   "acc": 0.9071428571428571,
    "clips": 140
   },
   "standing-forward-bend": {
-   "acc": 0.7743362831858407,
+   "acc": 0.7256637168141593,
    "clips": 226
   },
   "half-way-lift": {
-   "acc": 0.8584905660377359,
+   "acc": 0.8632075471698113,
    "clips": 212
   },
   "wide-legged-forward-bend": {
-   "acc": 0.8055555555555556,
+   "acc": 0.75,
    "clips": 36
   },
   "dolphin": {
@@ -60,7 +78,7 @@
    "clips": 43
   },
   "downward-dog": {
-   "acc": 0.9142857142857143,
+   "acc": 0.9061224489795918,
    "clips": 245
   },
   "intense-side-stretch": {
@@ -76,15 +94,15 @@
    "clips": 107
   },
   "extended-side-angle": {
-   "acc": 0.9702970297029703,
+   "acc": 0.9603960396039604,
    "clips": 101
   },
   "gate": {
-   "acc": 0.7659574468085106,
+   "acc": 0.7872340425531915,
    "clips": 47
   },
   "warrior-1": {
-   "acc": 0.6590909090909091,
+   "acc": 0.6363636363636364,
    "clips": 44
   },
   "reverse-warrior": {
@@ -92,7 +110,7 @@
    "clips": 49
   },
   "low-lunge": {
-   "acc": 0.9090909090909091,
+   "acc": 0.9545454545454546,
    "clips": 44
   },
   "high-lunge": {
@@ -100,7 +118,7 @@
    "clips": 42
   },
   "warrior-2": {
-   "acc": 0.8604651162790697,
+   "acc": 0.9069767441860465,
    "clips": 43
   },
   "warrior-3": {
@@ -108,7 +126,7 @@
    "clips": 47
   },
   "lord-of-dance": {
-   "acc": 0.9347826086956522,
+   "acc": 0.9565217391304348,
    "clips": 46
   },
   "standing-big-toe-hold": {
@@ -116,11 +134,11 @@
    "clips": 41
   },
   "standing-split": {
-   "acc": 0.9069767441860465,
+   "acc": 0.8837209302325582,
    "clips": 43
   },
   "three-legged-dog": {
-   "acc": 0.825,
+   "acc": 0.775,
    "clips": 40
   },
   "easy-sitting": {
@@ -132,7 +150,7 @@
    "clips": 49
   },
   "garland": {
-   "acc": 0.9166666666666666,
+   "acc": 0.8958333333333334,
    "clips": 48
   },
   "staff": {
@@ -140,11 +158,11 @@
    "clips": 94
   },
   "noose": {
-   "acc": 0.8947368421052632,
+   "acc": 0.868421052631579,
    "clips": 38
   },
   "cow-face": {
-   "acc": 0.9534883720930233,
+   "acc": 0.9302325581395349,
    "clips": 43
   },
   "hero": {
@@ -152,11 +170,11 @@
    "clips": 45
   },
   "bharadvaja's-twist": {
-   "acc": 0.8809523809523809,
+   "acc": 0.8571428571428571,
    "clips": 42
   },
   "half-lord-of-the-fishes": {
-   "acc": 0.7906976744186046,
+   "acc": 0.7674418604651163,
    "clips": 43
   },
   "monkey": {
@@ -164,19 +182,19 @@
    "clips": 53
   },
   "wide-angle-seated-forward-bend": {
-   "acc": 0.8181818181818182,
+   "acc": 0.8484848484848485,
    "clips": 33
   },
   "head-to-knee": {
-   "acc": 0.7551020408163265,
+   "acc": 0.7346938775510204,
    "clips": 49
   },
   "revolved-head-to-knee": {
-   "acc": 0.8888888888888888,
+   "acc": 0.9259259259259259,
    "clips": 54
   },
   "seated-forward-bend": {
-   "acc": 0.8181818181818182,
+   "acc": 0.8636363636363636,
    "clips": 44
   },
   "tortoise-pose": {
@@ -204,7 +222,7 @@
    "clips": 92
   },
   "cockerel": {
-   "acc": 0.8833333333333333,
+   "acc": 0.9083333333333333,
    "clips": 120
   },
   "scale": {
@@ -212,7 +230,7 @@
    "clips": 59
   },
   "firefly": {
-   "acc": 0.7948717948717948,
+   "acc": 0.7692307692307693,
    "clips": 39
   },
   "balancing-table": {
@@ -228,7 +246,7 @@
    "clips": 42
   },
   "flying-splits": {
-   "acc": 0.7674418604651163,
+   "acc": 0.7906976744186046,
    "clips": 43
   },
   "handstand": {
@@ -236,7 +254,7 @@
    "clips": 42
   },
   "headstand": {
-   "acc": 0.8974358974358975,
+   "acc": 0.9230769230769231,
    "clips": 39
   },
   "shoulder-stand": {
@@ -256,15 +274,15 @@
    "clips": 57
   },
   "corpse": {
-   "acc": 0.9578947368421052,
+   "acc": 0.9473684210526315,
    "clips": 95
   },
   "fish": {
-   "acc": 0.9247311827956989,
+   "acc": 0.9139784946236559,
    "clips": 93
   },
   "happy-baby": {
-   "acc": 0.8924731182795699,
+   "acc": 0.8817204301075269,
    "clips": 93
   },
   "reclining-hand-to-big-toe": {
@@ -276,11 +294,11 @@
    "clips": 94
   },
   "reclining-cobbler": {
-   "acc": 0.945054945054945,
+   "acc": 0.9120879120879121,
    "clips": 91
   },
   "supine-twist": {
-   "acc": 0.8222222222222222,
+   "acc": 0.8666666666666667,
    "clips": 45
   },
   "reclining-hero": {
@@ -304,15 +322,15 @@
    "clips": 55
   },
   "child": {
-   "acc": 0.8723404255319149,
+   "acc": 0.8936170212765957,
    "clips": 47
   },
   "extended-puppy": {
-   "acc": 0.8333333333333334,
+   "acc": 0.8541666666666666,
    "clips": 48
   },
   "lizard": {
-   "acc": 0.851063829787234,
+   "acc": 0.8936170212765957,
    "clips": 47
   },
   "side-reclining-leg-lift": {
@@ -320,11 +338,11 @@
    "clips": 34
   },
   "side-plank": {
-   "acc": 0.8541666666666666,
+   "acc": 0.8125,
    "clips": 48
   },
   "dolphin-plank": {
-   "acc": 0.525,
+   "acc": 0.575,
    "clips": 40
   },
   "low-plank": {
@@ -336,7 +354,7 @@
    "clips": 44
   },
   "peacock": {
-   "acc": 0.9069767441860465,
+   "acc": 0.8837209302325582,
    "clips": 43
   },
   "upward-bow": {
@@ -356,7 +374,7 @@
    "clips": 43
   },
   "bridge": {
-   "acc": 0.975609756097561,
+   "acc": 0.926829268292683,
    "clips": 41
   },
   "wild-things": {
@@ -364,7 +382,7 @@
    "clips": 47
   },
   "camel": {
-   "acc": 0.9777777777777777,
+   "acc": 0.9333333333333333,
    "clips": 45
   },
   "cat": {
@@ -372,7 +390,7 @@
    "clips": 47
   },
   "cow": {
-   "acc": 0.8478260869565217,
+   "acc": 0.8260869565217391,
    "clips": 46
   },
   "boat": {
@@ -380,7 +398,7 @@
    "clips": 40
   },
   "bow": {
-   "acc": 0.9130434782608695,
+   "acc": 0.8913043478260869,
    "clips": 46
   }
  },
@@ -388,12 +406,17 @@
   [
    "standing-forward-bend",
    "half-way-lift",
-   32
+   40
   ],
   [
    "half-way-lift",
    "standing-forward-bend",
-   26
+   24
+  ],
+  [
+   "happy-baby",
+   "wind-relieving",
+   11
   ],
   [
    "warrior-1",
@@ -401,8 +424,8 @@
    10
   ],
   [
-   "happy-baby",
-   "wind-relieving",
+   "low-plank",
+   "plank",
    10
   ],
   [
@@ -421,14 +444,14 @@
    9
   ],
   [
-   "low-plank",
-   "plank",
-   9
+   "cow",
+   "cat",
+   8
   ],
   [
-   "cat",
-   "cow",
-   8
+   "downward-dog",
+   "plank",
+   7
   ],
   [
    "feather-peacock",
@@ -436,23 +459,18 @@
    7
   ],
   [
-   "dolphin-plank",
-   "dolphin",
+   "cobra",
+   "low-plank",
    7
   ],
   [
-   "downward-dog",
-   "plank",
-   6
+   "cat",
+   "cow",
+   7
   ],
   [
-   "eight-angle",
-   "shoulder-pressing",
-   6
-  ],
-  [
-   "cobra",
-   "low-plank",
+   "head-to-knee",
+   "seated-forward-bend",
    6
   ],
   [
@@ -461,19 +479,14 @@
    6
   ],
   [
-   "cow",
-   "cat",
+   "dolphin-plank",
+   "dolphin",
    6
   ],
   [
-   "mountain",
-   "chair",
-   5
-  ],
-  [
-   "chair",
-   "mountain",
-   5
+   "upward-facing-two-foot-staff",
+   "upward-bow",
+   6
   ],
   [
    "high-lunge",
@@ -481,8 +494,13 @@
    5
   ],
   [
-   "head-to-knee",
-   "seated-forward-bend",
+   "firefly",
+   "shoulder-pressing",
+   5
+  ],
+  [
+   "eight-angle",
+   "shoulder-pressing",
    5
   ],
   [
@@ -491,8 +509,8 @@
    5
   ],
   [
-   "dolphin-plank",
-   "plank",
+   "fish",
+   "corpse",
    5
   ],
   [
@@ -501,9 +519,14 @@
    5
   ],
   [
-   "upward-facing-two-foot-staff",
-   "upward-bow",
-   5
+   "mountain",
+   "chair",
+   4
+  ],
+  [
+   "chair",
+   "mountain",
+   4
   ],
   [
    "chair",
@@ -511,8 +534,23 @@
    4
   ],
   [
+   "wide-legged-forward-bend",
+   "half-way-lift",
+   4
+  ],
+  [
+   "wide-legged-forward-bend",
+   "intense-side-stretch",
+   4
+  ],
+  [
    "downward-dog",
    "cobra",
+   4
+  ],
+  [
+   "gate",
+   "wild-things",
    4
   ],
   [
@@ -526,38 +564,13 @@
    4
   ],
   [
-   "wide-angle-seated-forward-bend",
+   "staff",
    "seated-forward-bend",
-   4
-  ],
-  [
-   "seated-forward-bend",
-   "head-to-knee",
-   4
-  ],
-  [
-   "tortoise-pose",
-   "shoulder-pressing",
    4
   ],
   [
    "tortoise-pose",
    "wide-angle-seated-forward-bend",
-   4
-  ],
-  [
-   "firefly",
-   "shoulder-pressing",
-   4
-  ],
-  [
-   "side-crane-crow",
-   "cockerel",
-   4
-  ],
-  [
-   "headstand",
-   "feather-peacock",
    4
   ],
   [
@@ -566,9 +579,14 @@
    4
   ],
   [
-   "fish",
-   "corpse",
+   "dolphin-plank",
+   "plank",
    4
+  ],
+  [
+   "eagle",
+   "chair",
+   3
   ],
   [
    "half-way-lift",
@@ -576,14 +594,53 @@
    3
   ],
   [
-   "wide-legged-forward-bend",
-   "intense-side-stretch",
+   "downward-dog",
+   "low-plank",
    3
   ],
   [
-   "wide-legged-forward-bend",
-   "half-way-lift",
+   "half-moon",
+   "extended-triangle",
    3
   ]
- ]
+ ],
+ "crossView": {
+  "learned side-on, tested facing the camera": {
+   "clips": 992,
+   "clipTop1": 0.7731854838709677,
+   "classes": 40
+  },
+  "learned facing the camera, tested side-on": {
+   "clips": 1378,
+   "clipTop1": 0.7227866473149492,
+   "classes": 40
+  }
+ },
+ "autoDetect": {
+  "protocol": "tools/measure_autodetect.mjs on the held-out clip probabilities; pooled classes, rule guard 0.5 as app.js",
+  "facing the camera (<30\u00b0)": {
+   "clips": 794,
+   "named": 0.8022670025188917,
+   "precision": 0.9497645211930926,
+   "otherNamed": 0.03142857142857143
+  },
+  "angled (30\u201360\u00b0)": {
+   "clips": 504,
+   "named": 0.7718253968253969,
+   "precision": 0.9588688946015425,
+   "otherNamed": 0.014705882352941176
+  },
+  "side-on (>60\u00b0)": {
+   "clips": 3087,
+   "named": 0.8542274052478134,
+   "precision": 0.9457717102768297,
+   "otherNamed": 0.035650623885918005
+  },
+  "all": {
+   "clips": 4385,
+   "named": 0.8353477765108324,
+   "precision": 0.9478569478569479,
+   "otherNamed": 0.030493273542600896
+  }
+ }
 }

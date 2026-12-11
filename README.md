@@ -37,7 +37,8 @@ nothing is uploaded.
 
 In guided practice you're "in the pose" when the checks pass **and** the
 classifier agrees the overall shape is that pose; auto-detect names a pose
-only when the classifier is sure while you're holding still.
+only when the classifier is sure while you've held still for about a third
+of a second, and the pose's own checks half agree.
 
 ## How accurate it is (measured, not promised)
 Trained and measured on **3DYoga90**: 5,500 clips, 90 poses, from many
@@ -47,21 +48,36 @@ appears in both training and testing. No setting was tuned to these numbers.
 
 | | |
 |---|---|
-| Naming the pose, all 90 poses (per clip) | **87.5%** right first guess; **96.6%** in the top three |
-| … per frame | 83.0% |
-| … camera tilted 15–25° more than training saw | 87.2% |
-| … heavy tracking jitter (3 cm) | 87.2% |
-| … one limb badly mis-tracked (hidden behind furniture) | 87.2% |
-| Auto-detect: when it names a pose, it's right | **94.2%** (names a pose on 83.5% of clips; says "searching" on the rest) |
-| Guided practice: real clips of the pose accepted as "in pose" | **77.9%** (68 poses; checks *and* classifier) |
-| Guided practice: clips of *other* poses wrongly accepted | **0.31%** (the checks alone: 5.4%) |
+| Naming the pose, all 90 poses (per clip) | **87.2%** right first guess; **96.6%** in the top three |
+| … per frame | 82.8% |
+| … teachers facing the camera / side-on | 87.6% / 87.4% |
+| … a pose learned only from side-on teachers, tested on teachers facing the camera | **77.3%** (40 poses filmed both ways) |
+| … camera tilted 15–25° more than training saw | 87.3% |
+| … heavy tracking jitter (3 cm) | 86.9% |
+| … one limb badly mis-tracked (hidden behind furniture) | 87.3% |
+| … body turned to face the camera, depth flattened (simulated) | 85.9% |
+| Auto-detect: when it names a pose, it's right | **94.8%** (names a pose on 83.5% of clips; says "searching" on the rest) |
+| … teachers facing the camera | 95.0% (names 80.2%) |
+| Guided practice: real clips of the pose accepted as "in pose" | **78.1%** (68 poses; checks *and* classifier) |
+| Guided practice: clips of *other* poses wrongly accepted | **0.33%** (the checks alone: 5.4%) |
 
-Details: `models/eval.json` (per-pose accuracy and the most common confusions).
+Details: `models/eval.json` (per-pose accuracy, the most common confusions,
+and the numbers by camera side).
+
+**Facing the camera.** MediaPipe judges depth (towards and away from the
+camera) far worse than left-right and up-down. Side-on, depth is the body's
+width; facing the camera it is the front-back direction where most yoga
+movement happens. Two-thirds of 3DYoga90 is filmed side-on — mountain,
+chair, warrior I and the forward fold almost entirely — so the model is
+also trained on every pose turned to other sides with its depth blurred as
+MediaPipe blurs it. That lifted the "learned side-on, tested facing the
+camera" figure from 74.9% to 77.3%; it is still the hardest case, so for
+poses marked side-on the app asks you to turn side-on.
 
 **Not "100%".** No camera system is. The commonest mix-ups are between
 poses that differ by degree: standing forward bend vs. half-way lift,
 warrior I vs. high lunge, plank vs. low plank, cat vs. cow. Weakest poses:
-dolphin plank, high lunge and low plank (52–61%).
+high lunge, dolphin plank, low plank and frog (55–61%).
 
 **Known limits**
 - These are recordings of skilled teachers. In a real living room with a
@@ -71,6 +87,9 @@ dolphin plank, high lunge and low plank (52–61%).
   *pigeon* clips aren't pigeon prep. For those two poses the classifier
   learned the dataset's version, so guided practice judges them by the
   checks alone (and the table counts them as failing on their own clips).
+  The model's forward-fold and half-way-lift classes are pooled
+  (`classifier.js`, `POOL`), and the checks decide between Pādahastāsana
+  and Ardha Uttānāsana.
 - In Tāḍāsana and Utkaṭāsana the arm position is a refinement, not a
   requirement: prayer hands still count as the pose.
 - Some poses are hard to see from one camera: cow face (arms behind the
@@ -113,9 +132,13 @@ into a scratch folder, then:
 ```bash
 python3 tools/extract_3dyoga90.py 3DYoga90.csv raw/ frames.jsonl      # needs pandas + pyarrow
 node tools/build_features.mjs frames.jsonl feat 3
-python3 tools/train_model.py feat models/ --oof oof.json             # needs torch
+python3 tools/train_model.py feat models/ --oof oof.json --cross-view  # needs torch
 node tools/calibrate.mjs frames.jsonl calibration.json --oof oof.json
+node tools/measure_autodetect.mjs frames.jsonl oof.json
 ```
+
+`VIEW_AUG=0 node tools/build_features.mjs …` builds features without the
+change of viewpoint, for comparison.
 
 `tools/build_library.mjs` rebuilds `asanas_more.js` from
 `tools/data/content.json` (names, steps, care notes, drafted checks),

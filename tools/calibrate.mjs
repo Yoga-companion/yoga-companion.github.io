@@ -24,6 +24,7 @@ import fs from 'node:fs';
 import { ASANAS } from '../asanas.js';
 import { computeFeatures } from '../pose.js';
 import { scoreAsana } from '../scorer.js';
+import { poolProbs } from '../classifier.js';
 
 const KEEP = [0, 11, 12, 13, 14, 15, 16, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32];
 const unpack = (flat) => {
@@ -48,8 +49,9 @@ const clips = fs.readFileSync(inPath, 'utf8').split('\n').filter(Boolean).map((l
   return { cls: c.cls, seq: c.seq, feats: c.frames.map((fl) => computeFeatures(unpack(fl))) };
 });
 const agrees = (key, clip) => {
-  const p = oof?.clips[String(clip.seq)];
-  if (!p) return false;
+  const raw = oof?.clips[String(clip.seq)];
+  if (!raw) return false;
+  const p = poolProbs(raw, oof.classes);   // as app.js does
   const i = oof.classes.indexOf(key);
   if (i < 0 || ASANAS.find((a) => a.key === key)?.trustModel === false) return true;   // rules alone
   return p[i] >= AGREE_P || p.indexOf(Math.max(...p)) === i;

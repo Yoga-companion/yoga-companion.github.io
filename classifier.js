@@ -13,6 +13,22 @@
 
 import { computeFeatures } from './pose.js';
 
+// Classes the model can't tell apart, pooled into one (app.js and the
+// measuring tools): the dataset's "half-way lift" clips are mostly full
+// forward folds (see the calibrateNote in tools/data/content.json). Which of
+// the pooled poses it is, the rule checks decide.
+export const POOL = { 'half-way-lift': 'standing-forward-bend' };
+
+// Probabilities with each pooled class added into the one it joins.
+export function poolProbs(p, classes) {
+  const out = Array.from(p);
+  for (const [from, to] of Object.entries(POOL)) {
+    const i = classes.indexOf(from), j = classes.indexOf(to);
+    if (i >= 0 && j >= 0) { out[j] += out[i]; out[i] = 0; }
+  }
+  return out;
+}
+
 export const CLS_POINTS = [0, 11, 12, 13, 14, 15, 16, 23, 24, 25, 26, 27, 28, 31, 32];
 const ANGLE_KEYS = [
   'torsoUp', 'legSpread',

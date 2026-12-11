@@ -40,7 +40,7 @@ export function choosePerson(images, prevCenter) {
   return best;
 }
 
-// How much the body moved since the last frame, in torso lengths per second.
+// How fast the body moves, in torso lengths per second, between two moments.
 // World landmarks, so it doesn't depend on distance from the camera.
 const MOTION_JOINTS = [11, 12, 13, 14, 15, 16, 23, 24, 25, 26, 27, 28];
 export function bodySpeed(prev, cur, dtMs) {
@@ -52,6 +52,25 @@ export function bodySpeed(prev, cur, dtMs) {
   let s = 0;
   for (const i of MOTION_JOINTS) s += Math.hypot(cur[i].x - prev[i].x, cur[i].y - prev[i].y, cur[i].z - prev[i].z);
   return (s / MOTION_JOINTS.length / torso) / (dtMs / 1000);
+}
+
+// Is the body still? Compared with where it was a moment (spanMs) ago, not
+// with the previous frame: tracking jitter doesn't add up over the span the
+// way real movement does, so a still body reads as still even when the
+// tracker wobbles (folded or partly hidden bodies wobble most), and the
+// answer is the same at any frame rate. Until the body has been seen for half
+// the span it doesn't count as still.
+export function createStillness(spanMs = 300) {
+  let trail = [];
+  return {
+    reset() { trail = []; },
+    update(world, ts) {
+      trail.push({ world, ts });
+      while (trail.length > 2 && ts - trail[1].ts >= spanMs) trail.shift();
+      const ref = trail[0];
+      return ts - ref.ts < spanMs / 2 ? Infinity : bodySpeed(ref.world, world, ts - ref.ts);
+    },
+  };
 }
 
 // Light: the average brightness of the picture, and of the person against
